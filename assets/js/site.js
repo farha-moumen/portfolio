@@ -286,9 +286,13 @@
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            access_key: key, name: name.value.trim(), email: email.value.trim(),
-            subject: subject.value.trim(), message: message.value.trim(),
-            from_name: (LANG === "ar" ? "موقع " : "Portfolio of ") + (pick(C.name) || "")
+            access_key: key,
+            name: name.value.trim(),
+            email: email.value.trim(),
+            replyto: email.value.trim(),
+            subject: (LANG === "ar" ? "رسالة من موقع فرحة: " : "Message from the portfolio: ") + subject.value.trim(),
+            from_name: (LANG === "ar" ? "موقع فرحة مؤمن" : "Farha Amin site"),
+            message: message.value.trim()
           })
         }).then(function (r) { return r.json(); }).then(function (data) {
           if (data && (data.success === true || data.success === "true")) {
