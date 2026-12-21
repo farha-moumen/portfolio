@@ -172,12 +172,15 @@
       wSection.hidden = false;
       wGrid.innerHTML = writings.map(function (w) {
         var title = pick(w.title);
+        var brand = w.brand ? pick(w.brand) : "";
+        var kind = w.kind ? pick(w.kind) : "";
         var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
-        var more = LANG === "ar" ? "على فيسبوك" : "On Facebook";
+        var more = LANG === "ar" ? "المشروع" : "View project";
         var readMore = LANG === "ar" ? "اقرأ النص كامل" : "Read the full text";
         var full = pick(w.text) || excerpt;
         return '<article class="writing" data-reveal>' +
-          '<span class="w-date">' + (w.date ? pick(w.date) : "") + '</span>' +
+          (kind ? '<span class="w-kind">' + kind + '</span>' : '') +
+          (brand ? '<span class="w-date">' + brand + '</span>' : '') +
           '<h3>' + title + '</h3>' +
           '<p>' + excerpt + '</p>' +
           '<div class="w-more"><button class="link-arrow" data-wi="' + writings.indexOf(w) + '">' + readMore + '</button>' +
@@ -193,18 +196,41 @@
   if (wGrid) wGrid.addEventListener("click", function (e) {
     var b = e.target.closest("[data-wi]"); if (!b || !modal) return;
     var w = writings[Number(b.getAttribute("data-wi"))]; if (!w) return;
-    $("#modalCat").textContent = w.date ? pick(w.date) : "";
+    $("#modalCat").textContent = [w.kind ? pick(w.kind) : "", w.brand ? pick(w.brand) : ""].filter(Boolean).join(" · ");
     $("#modalTitle").textContent = pick(w.title);
     $("#modalBody").textContent = pick(w.text) || pick(w.excerpt);
     $("#modalBody").style.whiteSpace = "pre-line";
     $("#modalMedia").innerHTML = "";
     $("#modalMedia").style.display = "none";
     var lnk = $("#modalLink");
-    if (w.url) { lnk.href = w.url; lnk.hidden = false; lnk.textContent = LANG === "ar" ? "على فيسبوك" : "On Facebook"; } else { lnk.hidden = true; }
+    if (w.url) { lnk.href = w.url; lnk.hidden = false; lnk.textContent = LANG === "ar" ? "المشروع" : "View project"; } else { lnk.hidden = true; }
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     $("#modalClose").focus();
   });
+
+  /* ---------- testimonials ---------- */
+  var tGrid = document.getElementById("testimonialGrid");
+  var tSection = document.getElementById("testimonials");
+  var testis = (C.testimonials || []).filter(function (t) { return t && (pick(t.text) || ""); });
+  if (tGrid && tSection) {
+    if (!testis.length) {
+      tSection.hidden = true;
+    } else {
+      tSection.hidden = false;
+      tGrid.innerHTML = testis.map(function (t) {
+        var name = pick(t.name) || "";
+        var initial = name.trim().charAt(0) || "•";
+        var role = t.role ? pick(t.role) : "";
+        return '<figure class="testi" data-reveal>' +
+          '<blockquote>' + (pick(t.text) || "").replace(/</g, "&lt;") + '</blockquote>' +
+          '<figcaption><span class="avatar" aria-hidden="true">' + initial + '</span>' +
+          '<span><b>' + name + '</b>' + (role ? '<small>' + role + '</small>' : '') + '</span></figcaption>' +
+          '</figure>';
+      }).join("");
+      observeReveals();
+    }
+  }
 
   /* ---------- modal ---------- */
   var modal = $("#projectModal");

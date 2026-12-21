@@ -9,7 +9,7 @@ const CONTENT = {
   /* ---------- ١. بياناتك الأساسية ---------- */
   name:        { ar: "فرحة مؤمن",              en: "Farha Amin" },
   nameLatin:   { ar: "Farha Amin",             en: "فرحة مؤمن" },
-  role:        { ar: "كاتبة محتوى ومدربة إبداعية", en: "Content Writer & Creative Trainer" },
+  role:        { ar: "كاتبة إعلانات ومحتوى، ومدربة", en: "Ad & Content Writer · Trainer" },
   email:       "Farhamoumen311@gmail.com",
   whatsapp:    "201005085989",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات، مثال: 201225158657 — لو فاضي الزر مش هيظهر */
 
@@ -35,12 +35,12 @@ const CONTENT = {
   /* ---------- ٤. نبذة عنك ---------- */
   bio: {
     ar: [
-      "أنا فرحة مؤمن، كاتبة محتوى ومدربة. بدأت من فكرة بسيطة: الكلام الواضح بيغيّر كتير. من ساعتها وأنا بكتب وأصمم وأدرّب، وبحاول أخلي كل حاجة أوصلها سهلة ومفهومة ومريحة للعين.",
-      "بشتغل على محتوى العلامات التجارية والحسابات الشخصية، وبقدّم برامج تدريبية في كتابة المحتوى والتصميم. وبصنع كمان محتوى أطفال بالعامية المصرية على قناة «عالم لونا الملون»."
+      "أنا فرحة. بكتب إعلانات ومحتوى، وبصمّم، وبدرّب. بدأت بفكرة بسيطة: الكلام لو واضح، الناس تفهمك وتثق فيك. ومن ساعتها ماشية على ده.",
+      "بشتغل مع براندات وحسابات شخصية، وبعمل برامج تدريب في الكتابة والتصميم. وبعمل كمان محتوى أطفال بالعامية المصرية على قناة «عالم لونا الملون»."
     ],
     en: [
-      "I am Farha Amin, a content writer and trainer. I started from a simple idea: clear words change a lot. Since then I have been writing, designing and teaching, always trying to make things easy to understand and easy on the eye.",
-      "I work on content for brands and personal accounts, and I run training programs in content writing and design. I also create children's content in Egyptian Arabic for the channel Luna's Colorful World."
+      "I'm Farha. I write ads and content, I design, and I train. I started from a simple idea: when the words are clear, people get you and trust you. I've stuck to that since.",
+      "I work with brands and personal accounts, and I run training programmes in writing and design. I also make children's content in Egyptian Arabic for the channel Luna's Colorful World."
     ]
   },
 
@@ -53,8 +53,8 @@ const CONTENT = {
       category:{ ar: "سوشيال ميديا",       en: "Social media" },
       year:    "2024",
       image:   "assets/img/projects/project-1.jpg",
-      summary: { ar: "إعلان مشروب ليمون بالنعناع: ألوان صيفية، إضاءة منعشة، وتفاصيل بتخلي الصورة تتشرب.", en: "A lemon and mint drink ad: summer colour, fresh light and details that make the image thirst-quenching." },
-      body:    { ar: "إعلان لمنتج مشروب، اتبني على صورة منتج قوية مع خلفية سماوية ولمسة صيفية. الشغل ركز على الإضاءة والتفاصيل الصغيرة اللي بتفرق في إعلان بيتشاف على الموبايل.", en: "An ad for a drink product, built on a strong product shot with a sky background and a summer feel. The work focused on light and the small details that matter in an ad seen on a phone." },
+      summary: { ar: "إعلان ليمون بالنعناع: ألوان صيف وإضاءة تفتح النفس.", en: "A lemon and mint drink ad: summer colour and light that freshens the frame." },
+      body:    { ar: "إعلان لمشروب. الشغل كله كان على الصورة: إضاءة تفتح النفس، وخلفية صيف، وتفاصيل صغيرة بتفرق في إعلان بيتشاف على الموبايل.", en: "An ad for a drink. The work was all in the image: fresh light, a summer background, and the small details that matter in an ad seen on a phone." },
       link:    "https://www.behance.net/gallery/234923909/Social-media-design"
     },
     {
@@ -62,8 +62,8 @@ const CONTENT = {
       category:{ ar: "سوشيال ميديا",       en: "Social media" },
       year:    "2024",
       image:   "assets/img/projects/project-2.jpg",
-      summary: { ar: "إعلان قهوة بدفء الكرافت: خلفية خشبية، رسم يدوي، وحبوب بن في المقدمة.", en: "A coffee ad with a craft warmth: wooden texture, hand-drawn lines and beans in the foreground." },
-      body:    { ar: "إعلان لحساب قهوة، الفكرة كانت إن الصورة تحس فيها بريحة البن. استخدمت خلفية كرافت ورسومات خطية خفيفة، وخليت المنتج هو بطل الصورة.", en: "An ad for a coffee account. The idea was to make the image smell of coffee: kraft background, light line drawings, and the product as the hero." },
+      summary: { ar: "إعلان قهوة دافي: خلفية كرافت ورسم يدوي وحبوب بن قدام.", en: "A warm coffee ad: kraft background, hand-drawn lines and beans up front." },
+      body:    { ar: "إعلان لحساب قهوة. عايزة الصورة تحس فيها بريحة البن، فخليت الخلفية كرافت والرسم خفيف، والمنتج هو بطل الصورة.", en: "An ad for a coffee account. I wanted the image to smell of coffee, so the background is kraft, the drawing is light, and the product is the hero." },
       link:    "https://www.behance.net/gallery/234924069/Coffee-ad"
     },
     {
@@ -71,8 +71,8 @@ const CONTENT = {
       category:{ ar: "سوشيال ميديا",       en: "Social media" },
       year:    "2024",
       image:   "assets/img/projects/project-3.jpg",
-      summary: { ar: "إعلان كيك بلمسة كلاسيكية: أحمر وأبيض، وتفاصيل حلوة من غير زحمة.", en: "A cake ad with a classic touch: red and white, and sweet detail without the clutter." },
-      body:    { ar: "إعلان لمنتج حلويات. التوازن هنا كان الأساس: خلفية قوية بلون واحد، وقطعة الكيك في النص، ونص قليل بيقول كل حاجة.", en: "An ad for a dessert product. Balance was the point: one strong background colour, the cake in the middle, and very little text saying everything." },
+      summary: { ar: "إعلان كيك بسيط: أحمر وأبيض، ومن غير زحمة.", en: "A simple cake ad: red and white, and nothing crowding it." },
+      body:    { ar: "إعلان لحلويات. كل حاجة في نص الصورة: لون واحد قوي، والكيكة في النص، وكلام قليل بيقول كل حاجة.", en: "An ad for a dessert product. Everything sits in the middle: one strong colour, the cake in the centre, and very little copy saying it all." },
       link:    "https://www.behance.net/gallery/234924015/Social-design"
     },
     {
@@ -80,8 +80,8 @@ const CONTENT = {
       category:{ ar: "هوية بصرية",         en: "Brand identity" },
       year:    "2023",
       image:   "assets/img/projects/project-4.jpg",
-      summary: { ar: "شعار لكلية التجارة: دايرة بخط عربي وإنجليزي، ورموز بتقول تخصص الكلية.", en: "A logo for the Faculty of Commerce: a circle carrying Arabic and English type, with symbols for the field." },
-      body:    { ar: "شغل هوية لكلية التجارة، من الفكرة للتنفيذ. الشعار دائري لأنه بيتناسب مع الاستخدامات الرسمية، وجواه عناصر بسيطة بتحكي تخصص الكلية بالعربي والإنجليزي.", en: "Identity work for the Faculty of Commerce, from idea to execution. The mark is circular for official uses, with simple elements telling the faculty's field in Arabic and English." },
+      summary: { ar: "شعار كلية التجارة: دايرة بخط عربي وإنجليزي ورموز بتقول التخصص.", en: "A logo for the Faculty of Commerce: a circle with Arabic and English type and symbols for the field." },
+      body:    { ar: "شغل هوية لكلية التجارة من الفكرة للتنفيذ. الشعار دايرة عشان ينفع في الاستخدامات الرسمية، وجواه عناصر بسيطة بتحكي التخصص بالعربي والإنجليزي.", en: "Identity work for the Faculty of Commerce, from idea to execution. The mark is a circle so it holds up in official use, with simple elements telling the field in Arabic and English." },
       link:    "https://www.behance.net/gallery/234924565/Logo-and-design-for-the-Faculty-of-Commerce"
     },
     {
@@ -89,8 +89,8 @@ const CONTENT = {
       category:{ ar: "تصميم طباعي",        en: "Print design" },
       year:    "2024",
       image:   "assets/img/projects/project-5.jpg",
-      summary: { ar: "غلاف دفتر ٢٠٢٥، بموك أب ورقي هادي وبيبان كأنه في الإيد.", en: "A 2025 planner cover, shown in a calm paper mockup that feels held in the hand." },
-      body:    { ar: "تصميم غلاف دفتر سنوي، من اختيار الشكل والخطوط لحد الموك أب اللي بيوضح الشكل النهائي للعميل.", en: "A yearly notebook cover design, from the shape and type choices to the mockup that shows the client the final result." },
+      summary: { ar: "غلاف دفتر ٢٠٢٥، بموك أب ورقي هادي.", en: "A 2025 planner cover in a calm paper mockup." },
+      body:    { ar: "غلاف دفتر سنوي، من اختيار الشكل والخطوط لحد الموك أب اللي بيوري الشكل النهائي.", en: "A yearly notebook cover, from the shape and type through to the mockup that shows the finished thing." },
       link:    "https://www.behance.net/gallery/234924129/_"
     },
     {
@@ -98,41 +98,81 @@ const CONTENT = {
       category:{ ar: "تصميم طباعي",        en: "Print design" },
       year:    "2024",
       image:   "assets/img/projects/project-6.jpg",
-      summary: { ar: "كارت شخصي بموك أب على مكتب خشبي، بتفاصيل بسيطة ومقروءة.", en: "A personal card in a wooden desk mockup, with simple detail that stays readable." },
-      body:    { ar: "تصميم كارت شخصي، الهدف كان إنه يبان احترافي من أول نظرة، ويبقى مقروء على مقاس صغير.", en: "A personal card design. The goal was to look professional at first glance and stay readable at a small size." },
+      summary: { ar: "كارت شخصي بسيط، ومقروء على مقاس صغير.", en: "A simple personal card that stays readable at a small size." },
+      body:    { ar: "كارت شخصي. عايزاه يبان محترف من أول نظرة، ويبقى مقروء على مقاس صغير.", en: "A personal card. I wanted it to look professional at first glance and stay readable small." },
       link:    "https://www.behance.net/gallery/234923641/Card-design"
     }
   ],
 
-  /* ---------- ٦. كتاباتي ---------- */
-  /* كل كتابة (مقال أو قصة) = بلوك واحد. النص لازم يكون منشورها هي بالحرف.
-     title: عنوان قصير من عندك (مش عنوان البوست)
-     excerpt: أول سطرين من النص زي ما هو
-     text: النص الكامل زي ما هو
-     date: التاريخ زي ما هو على فيسبوك، مثال "٣ نوفمبر ٢٠٢٦"
-     url: لينك البوست نفسه على فيسبوك */
+  /* ---------- ٦. كتاباتي (كوبي الإعلانات) ---------- */
+  /* كل نموذج = بلوك واحد. النص لازم يكون زي ما هو بالحرف، من غير تعديل.
+     title: عنوان قصير من عندك
+     brand: اسم البراند اللي الإعلان ليه (سيبه "" لو مش معروف)
+     kind: نوع الكتابة، مثال: إعلان عرض / كابشن ترويجي / تاجلاين إعلان
+     text: النص الأصلي كامل زي ما هو
+     url: لينك المشروع أو البوست */
   writings: [
     {
-      title:   { ar: "١+١=٣: اللي اتعلمته عن الشراكات", en: "1+1=3: what I learned about partnerships" },
-      excerpt: { ar: "تــجــربــتــي فـ تدريــب ( Building a Successful Partnership & Business Networking ): كانت تجربه لطيفه جدا وقدرت اكتسب معلومات وخبره ممتازه من ا/ لمياء صلاح. التدريب كان علي مدار يومين اوفلاين في كرياتيڤا بتاريخ 12-13 /11 /2023.", en: "تــجــربــتــي فـ تدريــب ( Building a Successful Partnership & Business Networking ): كانت تجربه لطيفه جدا وقدرت اكتسب معلومات وخبره ممتازه من ا/ لمياء صلاح. التدريب كان علي مدار يومين اوفلاين في كرياتيڤا بتاريخ 12-13 /11 /2023." },
-      text:    { ar: "تــجــربــتــي فـ تدريــب ( Building a Successful Partnership & Business Networking )\n\nكانت تجربه لطيفه جدا وقدرت اكتسب معلومات وخبره ممتازه من ا/ لمياء صلاح.\n\nالتدريب كان علي مدار يومين اوفلاين في كرياتيڤا بتاريخ 12-13 /11 /2023.\n\nخلال اليومين عرفت يعني ايه شراكه، وان للشراكه توجد 3 خصائص هما: (قيمه معينه _ هدف الشراكه _ الوصول للهدف)، ان في الشركه مفيش حاجه اسمها 1+1=2 إنما في الشراكات بتكون المعادله كالاتي وهي: (1+1=3). وتوضيح بسيط للناتج هو أن مينفعش كل شريك يشتغل لوحده لأن الشراكه بتكون عشان نوصل لاهدافنا وننجح مع بعض، فا في حاله أن كل شخص كان ماشي لوحده فا في الحاله دي بتكون شراكه فاشله ومش هتوصل الطرفين للهدف.\n\nوبعض الأجزاء الأخري هي:\nانواع الشراكات واديرها واستفاد منها\nازاي نحدد الشراكات المناسبه الـ هتحقق اهدافي كا شركه او منظمه أو مؤسسه\nكيفيه استغلال مواقع التواصل الاجتماعي لجمع الداته عن الشركاء\nكيفيه بناء العلاقات\nكيفيه عمل استراتيجية للتواصل الفعال\nازاي نعمل شراكه ناجحه\nاسباب فشل الشركات وعدم الوصول للهدف المتفق عليه\n\nوطبعا بالاضافه إن كان في ورش عملي اكتر من النظري وده اكتر حاجه خلتني استفاد من التدريب وهو أن اطبق علي كل الشرح.\n\nوطبعا ده يعتبر مختصر المختصر عن التدريب.\n#farha_moumen_shaban", en: "تــجــربــتــي فـ تدريــب ( Building a Successful Partnership & Business Networking )\n\nكانت تجربه لطيفه جدا وقدرت اكتسب معلومات وخبره ممتازه من ا/ لمياء صلاح.\n\nالتدريب كان علي مدار يومين اوفلاين في كرياتيڤا بتاريخ 12-13 /11 /2023.\n\nخلال اليومين عرفت يعني ايه شراكه، وان للشراكه توجد 3 خصائص هما: (قيمه معينه _ هدف الشراكه _ الوصول للهدف)، ان في الشركه مفيش حاجه اسمها 1+1=2 إنما في الشراكات بتكون المعادله كالاتي وهي: (1+1=3). وتوضيح بسيط للناتج هو أن مينفعش كل شريك يشتغل لوحده لأن الشراكه بتكون عشان نوصل لاهدافنا وننجح مع بعض، فا في حاله أن كل شخص كان ماشي لوحده فا في الحاله دي بتكون شراكه فاشله ومش هتوصل الطرفين للهدف.\n\nوبعض الأجزاء الأخري هي:\nانواع الشراكات واديرها واستفاد منها\nازاي نحدد الشراكات المناسبه الـ هتحقق اهدافي كا شركه او منظمه أو مؤسسه\nكيفيه استغلال مواقع التواصل الاجتماعي لجمع الداته عن الشركاء\nكيفيه بناء العلاقات\nكيفيه عمل استراتيجية للتواصل الفعال\nازاي نعمل شراكه ناجحه\nاسباب فشل الشركات وعدم الوصول للهدف المتفق عليه\n\nوطبعا بالاضافه إن كان في ورش عملي اكتر من النظري وده اكتر حاجه خلتني استفاد من التدريب وهو أن اطبق علي كل الشرح.\n\nوطبعا ده يعتبر مختصر المختصر عن التدريب.\n#farha_moumen_shaban" },
-      date:    { ar: "١٤ نوفمبر ٢٠٢٣", en: "November 14, 2023" },
-      url:     "https://www.facebook.com/farhamoumen863/posts"
+      title:   { ar: "كابشن هدايا", en: "Gift caption" },
+      brand:   { ar: "تحف يدوية مصنوعة", en: "تحف يدوية مصنوعة" },
+      kind:    { ar: "كابشن ترويجي", en: "Promo caption" },
+      excerpt: { ar: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام", en: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام" },
+      text:    { ar: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام\n\"I love every little thing about you...\"\nReal love needs no words  just a handmade gift\nNow available, at a perfect price\n#شغل_المراسيل #هدايا_حب #سعر_لقطة #HandmadeWithLove #GiftOfLove #AffordableRomance #farha_moumen_shaban #تحف_يدوية_مصنوعة", en: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام\n\"I love every little thing about you...\"\nReal love needs no words  just a handmade gift\nNow available, at a perfect price\n#شغل_المراسيل #هدايا_حب #سعر_لقطة #HandmadeWithLove #GiftOfLove #AffordableRomance #farha_moumen_shaban #تحف_يدوية_مصنوعة" },
+      url:     "https://www.facebook.com/profile.php?id=61561304904804"
     },
     {
-      title:   { ar: "سيشن عن العمل التطوعي", en: "A session on volunteering" },
-      excerpt: { ar: "كان سيشن حقيقي لطيف بشكل ملهوش وصف. بالتعاون مع أكاديمية طموح تم عمل سيشن اون لاين عن العمل التطوعي، خلال السيشن اتكلمنا عن: تعريف العمل التطوعي، أهميته، الهدف منه، وازاي نختار مكان ومجال مناسب.", en: "كان سيشن حقيقي لطيف بشكل ملهوش وصف. بالتعاون مع أكاديمية طموح تم عمل سيشن اون لاين عن العمل التطوعي، خلال السيشن اتكلمنا عن: تعريف العمل التطوعي، أهميته، الهدف منه، وازاي نختار مكان ومجال مناسب." },
-      text:    { ar: "كان سيشن حقيقي لطيف بشكل ملهوش وصف.\n\nبالتعاون مع أكاديمية طموح تم عمل سيشن اون لاين عن العمل التطوعي، خلال السيشن اتكلمنا عن:\nتعريف العمل التطوعي\nأهميته\nالهدف منه\nازاي نختار مكان ومجال مناسب\nالمهارات اللازمة للعمل التطوعي\nمجالات العمل التطوعي\n#Farha_moumen_shaban", en: "كان سيشن حقيقي لطيف بشكل ملهوش وصف.\n\nبالتعاون مع أكاديمية طموح تم عمل سيشن اون لاين عن العمل التطوعي، خلال السيشن اتكلمنا عن:\nتعريف العمل التطوعي\nأهميته\nالهدف منه\nازاي نختار مكان ومجال مناسب\nالمهارات اللازمة للعمل التطوعي\nمجالات العمل التطوعي\n#Farha_moumen_shaban" },
-      date:    { ar: "٢٩ نوفمبر ٢٠٢٣", en: "November 29, 2023" },
-      url:     "https://www.facebook.com/farhamoumen863/posts"
+      title:   { ar: "إعلان برجر", en: "Burger offer ad" },
+      brand:   { ar: "Family burger", en: "Family burger" },
+      kind:    { ar: "إعلان عرض", en: "Offer ad" },
+      excerpt: { ar: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve", en: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve" },
+      text:    { ar: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve\nORDER NOW", en: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve\nORDER NOW" },
+      url:     "https://www.behance.net/gallery/234924641/Social-media-advertisement"
+    },
+    {
+      title:   { ar: "إعلان كشري", en: "Koshary discount ad" },
+      brand:   { ar: "أصل الكشري", en: "أصل الكشري" },
+      kind:    { ar: "إعلان خصم", en: "Discount ad" },
+      excerpt: { ar: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF", en: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF" },
+      text:    { ar: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF", en: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF" },
+      url:     "https://www.behance.net/gallery/234924681/Social-media-advertisement"
+    },
+    {
+      title:   { ar: "إعلان ليمون بالنعناع", en: "Lemon and mint ad" },
+      brand:   { ar: "", en: "" },
+      kind:    { ar: "إعلان عرض", en: "Offer ad" },
+      excerpt: { ar: "LEMON WITH MINT\nRefreshing juice\n25% OFF", en: "LEMON WITH MINT\nRefreshing juice\n25% OFF" },
+      text:    { ar: "LEMON WITH MINT\nRefreshing juice\n25% OFF", en: "LEMON WITH MINT\nRefreshing juice\n25% OFF" },
+      url:     "https://www.behance.net/gallery/234923909/Social-media-design"
+    },
+    {
+      title:   { ar: "إعلان آيس كوفي", en: "Iced coffee ad" },
+      brand:   { ar: "", en: "" },
+      kind:    { ar: "تاجلاين إعلان", en: "Ad tagline" },
+      excerpt: { ar: "ICED COFFEE\nEnjoy your day with coffee", en: "ICED COFFEE\nEnjoy your day with coffee" },
+      text:    { ar: "ICED COFFEE\nEnjoy your day with coffee", en: "ICED COFFEE\nEnjoy your day with coffee" },
+      url:     "https://www.behance.net/gallery/234924069/Coffee-ad"
     }
   ],
 
-  /* ---------- ٧. الفورم ---------- */
+  /* ---------- ٧. شهادات ---------- */
+  /* القسم ده مخفي لحد ما تحطي أول شهادة.
+     عشان تضيفي واحدة: خدي البلوك اللي تحت كمثال، شيل التعليق اللي حواليه، واملي البيانات.
+     من غير صور، الحرف الأول من الاسم هو الأفاتار. */
+  testimonials: [
+    /*
+    {
+      name: { ar: "اسم صاحب الشهادة", en: "Name" },
+      role: { ar: "حضر تدريب كتابة المحتوى", en: "Content writing trainee" },
+      text: { ar: "نص الشهادة زي ما وصل بالحرف", en: "Testimonial text as received" }
+    },
+    */
+  ],
+
+  /* ---------- ٨. الفورم ---------- */
   /* مفتاح Web3Forms — الرسايل بتوصل على إيميلك من غير أي سيرفر */
   formKey: "b5b3aaf9-2933-41ec-8624-60ea41e0b38b",
 
-  /* ---------- ٨. نصوص ثابتة (مش محتاجة تغيير) ---------- */
+  /* ---------- ٩. نصوص ثابتة (مش محتاجة تغيير) ---------- */
   ui: {
     ar: { editHint: "وضع التعديل: الأجزاء المعلّمة هي اللي تقدري تغيّريها من ملف content.js" },
     en: { editHint: "Edit mode: highlighted parts can be changed from content.js" }
