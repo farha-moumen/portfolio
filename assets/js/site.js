@@ -78,7 +78,8 @@
     linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H4V20h2.9V8.5zM5.4 4a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM20 13.6c0-3.1-1.6-4.5-3.8-4.5-1.7 0-2.5.9-2.9 1.6V8.5H10.4V20h2.9v-6.3c0-1.6.8-2.4 1.9-2.4 1 0 1.7.6 1.7 2.3V20H20v-6.4z"/></svg>',
     behance: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.2 0-2-1.5-2.7-3.3-2.7H2v11h4.5c2 0 3.7-1 3.7-3.2 0-1.4-.7-2.4-2-2.9zM4.4 8.5h1.8c.7 0 1.3.2 1.3 1s-.5 1.1-1.2 1.1H4.4V8.5zm2 6.9H4.4v-2.7h2c.9 0 1.5.4 1.5 1.3 0 1-.6 1.4-1.5 1.4zM18.4 9.2c-2.4 0-4 1.7-4 4.3 0 2.6 1.5 4.2 4.1 4.2 1.9 0 3.2-.9 3.6-2.5h-2c-.2.5-.7.8-1.5.8-1 0-1.6-.5-1.7-1.6h5.2c.2-2.9-1.2-5.2-3.7-5.2zm-1.5 3.6c.1-.9.7-1.5 1.5-1.5.9 0 1.4.6 1.4 1.5h-2.9zM15 6.6h4.6V8H15V6.6z"/></svg>',
     dribbble: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M5 8.5c4.5 1 9.5.6 12.8-1.4M4.2 14.6c3.6-1.4 8.4-1.4 11.6 2.6M9.5 4.2c3 3.4 5.2 8.4 5.6 13.4"/></svg>',
-    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.8 1a9.5 9.5 0 015 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>'
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.8 1a9.5 9.5 0 015 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>',
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h7M9 19h4"/></svg>'
   };
   var allSocials = (C.socials || []).filter(function (s) { return s.url; });
   var seen = {};
@@ -106,6 +107,29 @@
       box.appendChild(a);
     });
   });
+
+  /* ---------- accounts ---------- */
+  var acctSection = $("#accounts");
+  var acctGrid = $("#accountsGrid");
+  if (acctSection && acctGrid) {
+    var accounts = (C.accounts || []).filter(function (a) { return a && a.url; });
+    if (accounts.length) {
+      acctGrid.innerHTML = accounts.map(function (a) {
+        var line = pick(a.line);
+        return '<a class="acct" href="' + a.url + '" target="_blank" rel="noopener">' +
+          '<span class="acct-top"><span class="acct-icon" aria-hidden="true">' + (ICONS[a.id] || "") + '</span>' +
+          '<span class="acct-platform">' + esc(pick(a.platform)) + '</span></span>' +
+          '<span class="acct-name">' + esc(pick(a.name)) + '</span>' +
+          (a.handle ? '<span class="acct-handle" dir="ltr">' + esc(a.handle) + '</span>' : '') +
+          (line ? '<span class="acct-line">' + esc(line) + '</span>' : '') +
+          '<span class="acct-go">' + (LANG === "ar" ? "افتحي الحساب" : "Open account") + ' <span aria-hidden="true">↗</span></span>' +
+          '</a>';
+      }).join("");
+      acctSection.hidden = false;
+    } else {
+      acctSection.hidden = true;
+    }
+  }
 
   /* ---------- whatsapp ---------- */
   var wa = $("#waBtn");

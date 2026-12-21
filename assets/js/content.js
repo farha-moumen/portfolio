@@ -32,6 +32,82 @@ const CONTENT = {
     { id: "behance",   label: { ar: "بيهانس", en: "Behance" }, url: "https://www.behance.net/farha_moumen_shaban" }
   ],
 
+  /* ---------- ٣-ب. الحسابات: كارت لكل حساب ---------- */
+  accounts: [
+    {
+      id: "facebook",
+      platform: { ar: "فيسبوك", en: "Facebook" },
+      name: { ar: "فرحة مؤمن", en: "Farha Moumen Shaban" },
+      handle: "farhamoumen863",
+      line: { ar: "كاتبة محتوى، مصممة جرافيك، ومدربة.", en: "Content writer, graphic designer and trainer." },
+      url: "https://www.facebook.com/share/14xg9KTfXWa/?mibextid=wwXIfr"
+    },
+    {
+      id: "facebook",
+      platform: { ar: "فيسبوك — صفحة", en: "Facebook page" },
+      name: { ar: "Farha Amin CW&GD", en: "Farha Amin CW&GD" },
+      handle: "farhamoumenshabanamin311",
+      line: { ar: "تصميم جرافيك (موبايل) وكتابة محتوى.", en: "Graphic design (mobile) and content writing." },
+      url: "https://www.facebook.com/share/1Ft8sw4kG7/?mibextid=wwXIfr"
+    },
+    {
+      id: "facebook",
+      platform: { ar: "فيسبوك — صفحة", en: "Facebook page" },
+      name: { ar: "Creative Works", en: "Creative Works" },
+      handle: "",
+      line: { ar: "تصميمات جرافيك، جودة وسعر مناسب.", en: "Graphic design work, quality at a fair price." },
+      url: "https://www.facebook.com/share/1H2GRShzEJ/?mibextid=wwXIfr"
+    },
+    {
+      id: "tiktok",
+      platform: { ar: "تيك توك", en: "TikTok" },
+      name: { ar: "فرحة أمين", en: "Farha Amin" },
+      handle: "farha.amin311",
+      line: { ar: "مساحة للوعي وتطوير الذات: نصايح، معلومات، علاقات، وحلول للمشاكل.", en: "A space for self-awareness and growth: advice, information, relationships, and answers to problems." },
+      url: "https://www.tiktok.com/@farha.amin311"
+    },
+    {
+      id: "tiktok",
+      platform: { ar: "تيك توك", en: "TikTok" },
+      name: { ar: "farha_shaban1", en: "farha_shaban1" },
+      handle: "",
+      line: { ar: "", en: "" },
+      url: "https://www.tiktok.com/@farha_shaban1"
+    },
+    {
+      id: "youtube",
+      platform: { ar: "يوتيوب", en: "YouTube" },
+      name: { ar: "عالم لونا الملون", en: "Luna's Colorful World" },
+      handle: "",
+      line: { ar: "حواديت قبل النوم مع لونا وأصحابها، بالعامية المصرية، للأطفال من سنتين لست سنين.", en: "Bedtime stories with Luna and her friends in Egyptian Arabic, for children from two to six." },
+      url: "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA"
+    },
+    {
+      id: "instagram",
+      platform: { ar: "إنستجرام", en: "Instagram" },
+      name: { ar: "فرحة أمين", en: "Farha Amin" },
+      handle: "farha_3112002",
+      line: { ar: "", en: "" },
+      url: "https://www.instagram.com/farha_3112002"
+    },
+    {
+      id: "behance",
+      platform: { ar: "بيهانس", en: "Behance" },
+      name: { ar: "Farha Moumen", en: "Farha Moumen" },
+      handle: "farha_moumen_shaban",
+      line: { ar: "شغل جرافيك ديزاين، ١٢ مشروع.", en: "Graphic design work, 12 projects." },
+      url: "https://www.behance.net/farha_moumen_shaban"
+    },
+    {
+      id: "blog",
+      platform: { ar: "المدونة", en: "Blog" },
+      name: { ar: "فرحة مؤمن", en: "Farha Moumen Shaban" },
+      handle: "farhamoumenshaban311.blogspot.com",
+      line: { ar: "مقالات عن كتابة المحتوى.", en: "Articles about content writing." },
+      url: "https://farhamoumenshaban311.blogspot.com/"
+    }
+  ],
+
   /* ---------- ٤. نبذة عنك ---------- */
   bio: {
     ar: [
