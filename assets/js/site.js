@@ -1,556 +1,424 @@
-/* الموقع: حركة، أعمال، فورم. مش محتاج تعديل من هنا. */
+/* ============================================================
+   Farha Amin — site behaviour
+   كل النصوص والبيانات من content.js. الملف ده للحركة والعرض.
+   ============================================================ */
 (function () {
   "use strict";
+
   var LANG = document.documentElement.lang === "ar" ? "ar" : "en";
   var C = (typeof CONTENT !== "undefined") ? CONTENT : {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var BASE = document.documentElement.getAttribute("data-base") || "";
   var pick = function (v) { return v && typeof v === "object" ? (v[LANG] || v.ar || v.en || "") : (v || ""); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  var isAr = LANG === "ar";
 
-  var T = {
-    ar: {
-      addProject: "هنا مكان المشروع الجاي",
-      addHint: "ضيفي مشروعك من ملف content.js من غير ما تلمسي التصميم",
-      photoHint: "ضعي صورة المشروع هنا",
-      openProject: "افتح المشروع",
-      sending: "جاري الإرسال...",
-      sent: "وصلت رسالتك. هرد عليك في أقرب وقت.",
-      failed: "الإرسال ماحصلش. ممكن تبعتيلي على الإيميل مباشرة:",
-      handing: "بنجهّز رسالتك...",
-      notActive: "الإرسال المباشر لسه مش متفعّل. فتحنالك بريدك برسالة جاهزة، اضغطي إرسال وهتوصلني.",
-      required: "الخانة دي مطلوبة",
-      badEmail: "اكتبي إيميل صحيح",
-      shortMsg: "اكتبي رسالة أطول شوية"
-    },
-    en: {
-      addProject: "Your next project goes here",
-      addHint: "Add projects from content.js without touching the design",
-      photoHint: "Drop your project image here",
-      openProject: "Open project",
-      sending: "Sending...",
-      sent: "Your message is in. I will reply soon.",
-      failed: "Sending did not work. You can email me directly:",
-      handing: "Sending your message...",
-      notActive: "Direct sending is not switched on yet. I opened your email app with the message ready, press send and it reaches me.",
-      required: "This field is required",
-      badEmail: "Enter a valid email",
-      shortMsg: "Please write a little more"
-    }
-  }[LANG];
-
-  /* ---------- apply editable content ---------- */
-  function setText(el, val) { if (el && val) el.textContent = val; }
-  $$("[data-edit]").forEach(function (el) {
-    var key = el.getAttribute("data-edit");
-    if (key === "email") { if (C.email) { el.textContent = C.email; if (el.tagName === "A") el.href = "mailto:" + C.email; } return; }
-    var v = C;
-    key.split(".").forEach(function (p) { v = (v == null) ? undefined : v[p]; });
-    if (v && typeof v === "object") v = pick(v);
-    if (v) el.textContent = v;
-  });
-  $$("[data-bio]").forEach(function (el) {
-    var arr = (C.bio || {})[LANG] || (C.bio || {}).ar || [];
-    var v = arr[Number(el.getAttribute("data-bio"))];
-    if (v) el.textContent = v;
-  });
-  if (C.email) {
-    $$('a[href^="mailto:"]').forEach(function (a) { a.href = "mailto:" + C.email; });
-  }
-
-  /* ---------- portrait ---------- */
-  var portrait = $("[data-portrait]");
-  if (portrait && C.photo) {
-    portrait.innerHTML = '<img src="' + BASE + C.photo + '" alt="' + pick(C.name) + '" width="1000" height="1250" fetchpriority="high" decoding="async">';
-  }
-
-  var aboutFig = document.querySelector("[data-about-figure]");
-  if (aboutFig && C.aboutPhoto) {
-    aboutFig.innerHTML = '<img src="' + BASE + C.aboutPhoto + '" alt="' + (LANG === "ar" ? "من شغل " : "Work of ") + pick(C.name) + '" width="1600" height="900" loading="lazy" decoding="async">';
-  }
-
-  /* ---------- socials ---------- */
   var ICONS = {
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9a2.5 2.5 0 10-3.5-3.5L4 16.5z"/><path d="M14.5 6.5L17.5 9.5"/></svg>',
+    quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 7H5.5A1.5 1.5 0 004 8.5V12h5V8.5"/><path d="M9 12c0 3-1.5 4.5-4 5"/><path d="M20 7h-3.5A1.5 1.5 0 0015 8.5V12h5V8.5"/><path d="M20 12c0 3-1.5 4.5-4 5"/></svg>',
+    palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 100 18h1.5a2 2 0 002-2 2 2 0 012-2H19a2 2 0 002-2 9 9 0 00-9-12z"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4.5h9a3 3 0 013 3V20H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h9"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4l2.3 5 5.2.6-3.9 3.5 1.1 5.2L12 15.8 7.3 18.3l1.1-5.2L4.5 9.6 9.7 9z"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"/><path d="M16 5.4a3 3 0 010 5.6M17.5 14.6c2 .6 3 2.2 3 4.4"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v5M12 16v5M4.5 12h5M14.5 12h5M6.7 6.7l3 3M14.3 14.3l3 3M17.3 6.7l-3 3M9.7 14.3l-3 3"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-2.4v11.2a2.6 2.6 0 11-2-2.5V9.2A5 5 0 1017 14V8.3a6 6 0 003.4 1V7a3.6 3.6 0 01-3.8-4z"/></svg>',
     youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 001.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.2c0-.9.3-1.5 1.6-1.5H17V4c-.3 0-1.3-.1-2.5-.1-2.4 0-4 1.4-4 4V10H8v3h2.5v8h3z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H4V20h2.9V8.5zM5.4 4a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4zM20 13.6c0-3.1-1.6-4.5-3.8-4.5-1.7 0-2.5.9-2.9 1.6V8.5H10.4V20h2.9v-6.3c0-1.6.8-2.4 1.9-2.4 1 0 1.7.6 1.7 2.3V20H20v-6.4z"/></svg>',
     behance: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.2 0-2-1.5-2.7-3.3-2.7H2v11h4.5c2 0 3.7-1 3.7-3.2 0-1.4-.7-2.4-2-2.9zM4.4 8.5h1.8c.7 0 1.3.2 1.3 1s-.5 1.1-1.2 1.1H4.4V8.5zm2 6.9H4.4v-2.7h2c.9 0 1.5.4 1.5 1.3 0 1-.6 1.4-1.5 1.4zM18.4 9.2c-2.4 0-4 1.7-4 4.3 0 2.6 1.5 4.2 4.1 4.2 1.9 0 3.2-.9 3.6-2.5h-2c-.2.5-.7.8-1.5.8-1 0-1.6-.5-1.7-1.6h5.2c.2-2.9-1.2-5.2-3.7-5.2zm-1.5 3.6c.1-.9.7-1.5 1.5-1.5.9 0 1.4.6 1.4 1.5h-2.9zM15 6.6h4.6V8H15V6.6z"/></svg>',
-    dribbble: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M5 8.5c4.5 1 9.5.6 12.8-1.4M4.2 14.6c3.6-1.4 8.4-1.4 11.6 2.6M9.5 4.2c3 3.4 5.2 8.4 5.6 13.4"/></svg>',
-    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.8 1a9.5 9.5 0 015 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>',
-    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h7M9 19h4"/></svg>'
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h7M9 19h4"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 2a8 8 0 016.9 12.1l-.3.5.7 2.6-2.7-.7-.5.3A8 8 0 1112 4zm-3.3 4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.7 2 .8 2.4.6 2.9.6.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-1.9-1.2 7.2 7.2 0 01-1.3-1.7c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.3-.4-.5-.4z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.8 6.8L12 13l8.2-6.2"/></svg>'
   };
-  var allSocials = (C.socials || []).filter(function (s) { return s.url; });
-  var seen = {};
-  var socials = allSocials.filter(function (s) { if (seen[s.id]) return false; seen[s.id] = 1; return true; });
-  function socialNode(s, cls) {
+
+  /* ---------- static text ---------- */
+  var T = isAr ? {
+    all: "الكل", read: "اقرأ النص كامل", less: "اقفل النص", open: "افتح التفاصيل", visit: "افتح",
+    more: "تفاصيل الخدمة", send: "ابعت الرسالة", sending: "بيتبعت…",
+    required: "الخانة دي مطلوبة", email: "اكتبي إيميل صح", okMsg: "وصلت الرسالة. هرد عليك في أقرب وقت.",
+    errMsg: "الرسالة مابعتتش. جرّبي تاني، أو ابعتيها من بريدك من اللينك اللي تحت.",
+    fallback: "لو الفورم ماشتغلش، ابعتيلي على", readArticle: "اقرأ المقال", viewProject: "المشروع على بيهانس"
+  } : {
+    all: "All", read: "Read the full text", less: "Close", open: "View details", visit: "Open",
+    more: "Service details", send: "Send message", sending: "Sending…",
+    required: "This field is required", email: "Enter a valid email", okMsg: "Your message went through. I'll reply soon.",
+    errMsg: "The message did not send. Try again, or email me from the link below.",
+    fallback: "If the form fails, email me at", readArticle: "Read the article", viewProject: "Project on Behance"
+  };
+
+  /* ---------- header, menu, nav ---------- */
+  var menu = $("#menu"), burger = $("#burger");
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { menu.classList.remove("is-open"); }); });
+  }
+  var navLinks = $$(".nav a");
+  var sections = navLinks.map(function (a) { return $(a.getAttribute("href")); }).filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { navObs.observe(s); });
+  }
+
+  /* ---------- reveal ---------- */
+  if ("IntersectionObserver" in window) {
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); rev.unobserve(e.target); } });
+    }, { threshold: .12 });
+    $$("[data-reveal]").forEach(function (el) { rev.observe(el); });
+  } else {
+    $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- basics ---------- */
+  $$("[data-edit]").forEach(function (el) {
+    var key = el.getAttribute("data-edit");
+    var v = C;
+    key.split(".").forEach(function (p) { v = (v == null) ? undefined : v[p]; });
+    var val = pick(v);
+    if (val) el.textContent = val;
+  });
+  $$('a[href^="mailto:"]').forEach(function (a) { if (C.email) a.href = "mailto:" + C.email; });
+  var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---------- socials ---------- */
+  function socialBtn(s, cls) {
     var a = document.createElement("a");
     a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+    a.className = cls || "icon-btn";
     var name = pick(s.label) || s.id;
-    a.className = cls; a.setAttribute("aria-label", name); a.title = name;
-    a.innerHTML = (ICONS[s.id] || "");
+    a.setAttribute("aria-label", name); a.title = name;
+    a.innerHTML = ICONS[s.id] || ICONS.globe;
     return a;
   }
-  $$("[data-socials]").forEach(function (box) {
-    socials.forEach(function (s) { box.appendChild(socialNode(s, "icon-btn")); });
-  });
-  $$("[data-socials-icons]").forEach(function (box) {
-    socials.forEach(function (s) { box.appendChild(socialNode(s, "icon-btn")); });
-  });
-  $$("[data-socials-list]").forEach(function (box) {
-    allSocials.forEach(function (s) {
-      var a = document.createElement("a");
-      var name = pick(s.label) || s.id;
-      a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", name);
-      a.innerHTML = (ICONS[s.id] || "") + "<span>" + name + "</span>";
-      box.appendChild(a);
-    });
-  });
+  var socialList = (C.socials || []).filter(function (s) { return s.url; });
+  var seenId = {};
+  var primary = socialList.filter(function (s) { if (seenId[s.id]) return false; seenId[s.id] = 1; return true; });
+  $$("[data-socials]").forEach(function (box) { primary.forEach(function (s) { box.appendChild(socialBtn(s)); }); });
 
-  /* ---------- accounts ---------- */
-  var acctSection = $("#accounts");
-  var acctGrid = $("#accountsGrid");
-  if (acctSection && acctGrid) {
-    var accounts = (C.accounts || []).filter(function (a) { return a && a.url; });
-    if (accounts.length) {
-      acctGrid.innerHTML = accounts.map(function (a) {
-        var line = pick(a.line);
-        return '<a class="acct" href="' + a.url + '" target="_blank" rel="noopener">' +
-          '<span class="acct-top"><span class="acct-icon" aria-hidden="true">' + (ICONS[a.id] || "") + '</span>' +
-          '<span class="acct-platform">' + esc(pick(a.platform)) + '</span></span>' +
-          '<span class="acct-name">' + esc(pick(a.name)) + '</span>' +
-          (a.handle ? '<span class="acct-handle" dir="ltr">' + esc(a.handle) + '</span>' : '') +
-          (line ? '<span class="acct-line">' + esc(line) + '</span>' : '') +
-          '<span class="acct-go">' + (LANG === "ar" ? "افتحي الحساب" : "Open account") + ' <span aria-hidden="true">↗</span></span>' +
-          '</a>';
-      }).join("");
-      acctSection.hidden = false;
-    } else {
-      acctSection.hidden = true;
-    }
+  /* ---------- services ---------- */
+  var svcGrid = $("#servicesGrid");
+  if (svcGrid) {
+    var services = (C.services || []).filter(function (s) { return s && pick(s.title); });
+    svcGrid.innerHTML = services.map(function (s) {
+      return '<a class="svc" href="' + esc(s.href || "#contact") + '" data-reveal>' +
+        '<span class="svc__icon">' + (ICONS[s.icon] || ICONS.spark) + '</span>' +
+        '<h3>' + esc(pick(s.title)) + '</h3>' +
+        '<p>' + esc(pick(s.detail) || pick(s.short)) + '</p>' +
+        '<span class="svc__more">' + T.more + ' <span aria-hidden="true">↗</span></span>' +
+        '</a>';
+    }).join("");
   }
 
-  /* ---------- whatsapp ---------- */
-  var wa = $("#waBtn");
-  if (wa && C.whatsapp) {
-    var msg = encodeURIComponent(LANG === "ar" ? "مرحبا فرحة، وصلت لموقعك وحابة أتكلم معاكي عن مشروع." : "Hi Farha, I found your site and would like to talk about a project.");
-    wa.href = "https://wa.me/" + String(C.whatsapp).replace(/[^0-9]/g, "") + "?text=" + msg;
-    wa.hidden = false;
+  /* ---------- work / portfolio ---------- */
+  var workGrid = $("#workGrid"), workFilters = $("#filters");
+  var projects = (C.projects || []).map(function (p, i) { return Object.assign({ _i: i }, p); });
+  function projectCard(p) {
+    var hasImg = !!p.image;
+    var media = hasImg
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '">'
+      : '<span class="card__ph"><strong>' + esc(pick(p.title)) + '</strong><small>' + (isAr ? "صورة المشروع هتتحط هنا" : "Project image goes here") + '</small></span>';
+    return '<article class="card' + (hasImg ? "" : " card--contain") + '" data-reveal data-i="' + p._i + '">' +
+      '<div class="card__media" data-open="' + p._i + '" role="button" tabindex="0" aria-label="' + esc(pick(p.title)) + '">' +
+        media + '<span class="card__cat">' + esc(pick(p.category)) + '</span>' +
+      '</div>' +
+      '<div class="card__body"><h3>' + esc(pick(p.title)) + '</h3>' +
+        '<p>' + esc(pick(p.summary)) + '</p>' +
+        '<span class="card__go">' + T.open + ' <span aria-hidden="true">↗</span></span>' +
+      '</div></article>';
   }
-
-  /* ---------- projects ---------- */
-  var grid = $("#workGrid");
-  var filters = $("#filters");
-  var projects = (C.projects || []).map(function (p, i) {
-    return {
-      i: i,
-      title: pick(p.title) || (LANG === "ar" ? "اسم المشروع" : "Project"),
-      cat: pick(p.category) || (LANG === "ar" ? "مشروع" : "Project"),
-      summary: pick(p.summary),
-      body: pick(p.body),
-      image: p.image || "",
-      link: p.link || "",
-      year: p.year || ""
-    };
-  });
-  function cardHTML(p) {
-    var media = p.image
-      ? '<img src="' + BASE + p.image + '" alt="' + p.title + '" width="1000" height="750" loading="lazy" decoding="async">'
-      : '<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2.5 6 4.5"/><circle cx="9" cy="9" r="1.4"/></svg><b>' + T.photoHint + '</b><small>' + p.cat + '</small></div>';
-    return '<article class="card" data-cat="' + p.cat + '" data-index="' + p.i + '">' +
-      '<button class="card-media" style="border:0;padding:0;width:100%;cursor:pointer" aria-label="' + T.openProject + ': ' + p.title + '">' + media + '</button>' +
-      '<div class="card-body"><div><span class="cat">' + p.cat + '</span><h3>' + p.title + '</h3><p>' + p.summary + '</p></div>' +
-      '<button class="card-open" aria-label="' + T.openProject + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>';
+  function renderWork(filter) {
+    if (!workGrid) return;
+    var list = projects.filter(function (p) { return filter === "all" || pick(p.category) === filter; });
+    workGrid.innerHTML = list.map(projectCard).join("");
   }
-  function render(filter) {
-    if (!grid) return;
-    grid.innerHTML = projects.filter(function (p) { return filter === "all" || p.cat === filter; }).map(cardHTML).join("") +
-      '<div class="card-add" data-edit="projects"><span><b>' + T.addProject + '</b><br>' + T.addHint + '</span><span aria-hidden="true">＋</span></div>';
-  }
-  if (filters) {
+  if (workGrid) {
+    renderWork("all");
     var cats = [];
-    projects.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
-    cats.forEach(function (c) {
-      var b = document.createElement("button");
-      b.className = "chip"; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-filter", c); b.textContent = c;
-      filters.appendChild(b);
+    projects.forEach(function (p) { var c = pick(p.category); if (c && cats.indexOf(c) < 0) cats.push(c); });
+    if (workFilters && cats.length > 1) {
+      workFilters.innerHTML = '<button class="chip" aria-pressed="true" data-filter="all">' + T.all + '</button>' +
+        cats.map(function (c) { return '<button class="chip" aria-pressed="false" data-filter="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
+      workFilters.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-filter]"); if (!b) return;
+        $$(".chip", workFilters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        renderWork(b.getAttribute("data-filter"));
+        revealAll(workGrid);
+      });
+    } else if (workFilters) { workFilters.hidden = true; }
+  }
+  function revealAll(root) {
+    $$("[data-reveal]", root).forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- modal ---------- */
+  var modal = $("#modal");
+  function openProject(i) {
+    var p = projects[i]; if (!p || !modal) return;
+    var img = p.image ? '<div class="modal__media"><img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '"></div>' : "";
+    var body = pick(p.body);
+    modal.innerHTML = '<div class="modal__box" role="dialog" aria-modal="true" aria-label="' + esc(pick(p.title)) + '">' +
+      '<button class="modal__close" aria-label="close">×</button>' + img +
+      '<div class="modal__body"><span class="card__cat" style="position:static;align-self:start">' + esc(pick(p.category)) + '</span>' +
+      '<h3>' + esc(pick(p.title)) + '</h3>' +
+      '<p>' + esc(body || pick(p.summary)) + '</p>' +
+      (p.link ? '<a class="modal__link" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + T.viewProject + '</a>' : "") +
+      '</div></div>';
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() { if (!modal) return; modal.classList.remove("is-open"); document.body.style.overflow = ""; }
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target.closest(".modal__close")) closeModal();
     });
-    filters.addEventListener("click", function (e) {
-      var b = e.target.closest(".chip"); if (!b) return;
-      $$(".chip", filters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", "true");
-      render(b.getAttribute("data-filter"));
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  }
+  if (workGrid) {
+    workGrid.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-open]"); if (t) openProject(+t.getAttribute("data-open"));
+    });
+    workGrid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var t = e.target.closest("[data-open]"); if (t) { e.preventDefault(); openProject(+t.getAttribute("data-open")); }
     });
   }
-  render("all");
 
   /* ---------- writings ---------- */
-  var wGrid = document.getElementById("writingGrid");
-  var wSection = document.getElementById("writings");
-  var wFilters = document.getElementById("wFilters");
-  var writings = (C.writings || []).filter(function (w) { return w && (w.url || pick(w.text) || (w.items && w.items.length)); });
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function wKind(w) { return w.kind ? pick(w.kind) : ""; }
-  function wCard(w, idx) {
-    var title = pick(w.title);
-    var brand = w.brand ? pick(w.brand) : "";
-    var series = w.series ? pick(w.series) : "";
-    var date = w.date ? pick(w.date) : "";
-    var kind = wKind(w);
-    var items = (w.items || []).filter(function (it) { return it && (pick(it.text) || it.image); });
-    var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
-    var more = LANG === "ar" ? "المشروع" : "View project";
-    var readMore = LANG === "ar" ? "اقرأ النص كامل" : "Read the full text";
-    var full = pick(w.text) || excerpt;
-    var cover = w.image || (items[0] && items[0].image) || "";
-    var media = cover
-      ? '<figure class="w-media' + (w.fit === "contain" ? " is-contain" : "") + '">' +
-        '<img src="' + BASE + cover + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
-        (items.length > 1 ? '<span class="w-count">' + (LANG === "ar" ? items.length + " تصميمات" : items.length + " designs") + '</span>' : '') +
-        '</figure>'
-      : "";
-    var meta = (kind ? '<span class="w-kind">' + kind + '</span>' : '') +
-               (series ? '<span class="w-brand">' + series + '</span>' : '') +
-               (!series && brand ? '<span class="w-brand">' + brand + '</span>' : '');
-    var sub = (series && brand ? '<span class="w-brand">' + brand + '</span>' : '') ||
-              (date ? '<span class="w-brand">' + date + '</span>' : '');
-    var hasText = !!(pick(w.text) || items.length);
-    return '<article class="writing' + (media ? ' has-media' : '') + '" data-reveal>' + media +
-      '<div class="w-body">' +
-      (meta ? '<div class="w-meta">' + meta + '</div>' : '') +
-      '<h3>' + title + '</h3>' +
-      (sub ? '<span class="w-date">' + sub + '</span>' : '') +
-      '<p>' + excerpt + '</p>' +
-      '<div class="w-more">' +
-      (hasText ? '<button class="link-arrow" data-wi="' + idx + '">' + readMore + '</button>' : '') +
-      (w.url ? ' <a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener" style="margin-inline-start:1.2rem;opacity:.75">' +
-        (pick(w.text) || items.length ? more : (LANG === "ar" ? "اقرأ المقال" : "Read the article")) +
-        ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') +
+  var writeGrid = $("#writingsGrid"), writeFilters = $("#wFilters");
+  var writings = (C.writings || []).filter(function (w) { return w && (pick(w.title) || pick(w.text)); });
+  function writeCard(w, idx) {
+    var text = pick(w.text) || pick(w.excerpt) || "";
+    var hasImg = !!w.image;
+    return '<article class="write' + (hasImg ? " write--hasimg" : "") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
+      (hasImg ? '<div class="write__media"><img src="' + esc(w.image) + '" alt="' + esc(pick(w.title)) + '"></div>' : "") +
+      '<div class="write__body"><div class="write__meta">' +
+        (pick(w.kind) ? '<span class="write__kind">' + esc(pick(w.kind)) + '</span>' : "") +
+        (pick(w.brand) ? '<span>' + esc(pick(w.brand)) + '</span>' : "") +
       '</div>' +
-      '<span class="w-full" hidden>' + full.replace(/</g, "&lt;") + '</span>' +
+      '<h3>' + esc(pick(w.title)) + '</h3>' +
+      '<p class="write__text">' + esc(text) + '</p>' +
+      '<button class="write__more" type="button">' + T.read + ' <span aria-hidden="true">＋</span></button>' +
       '</div></article>';
   }
   function renderWritings(filter) {
-    if (!wGrid) return;
-    var list = writings.map(function (w, i) { return { w: w, i: i }; }).filter(function (o) {
-      return filter === "all" || wKind(o.w) === filter;
-    });
-    wGrid.innerHTML = list.map(function (o) { return wCard(o.w, o.i); }).join("");
-    observeReveals();
+    if (!writeGrid) return;
+    var list = writings.map(function (w, i) { return { w: w, i: i }; })
+      .filter(function (o) { return filter === "all" || pick(o.w.kind) === filter; });
+    writeGrid.innerHTML = list.map(function (o) { return writeCard(o.w, o.i); }).join("");
   }
-  if (wGrid && wSection) {
-    if (!writings.length) {
-      wSection.hidden = true;
-    } else {
-      wSection.hidden = false;
-      var kinds = [];
-      writings.forEach(function (w) { var k = wKind(w); if (k && kinds.indexOf(k) < 0) kinds.push(k); });
-      if (wFilters && kinds.length > 1) {
-        var allLabel = LANG === "ar" ? "الكل" : "All";
-        wFilters.innerHTML = [allLabel].concat(kinds).map(function (k, i) {
-          return '<button class="chip" data-wfilter="' + (i === 0 ? "all" : k) + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + k + '</button>';
-        }).join("");
-        wFilters.addEventListener("click", function (e) {
-          var b = e.target.closest("[data-wfilter]"); if (!b) return;
-          [].forEach.call(wFilters.querySelectorAll("[data-wfilter]"), function (x) { x.setAttribute("aria-pressed", "false"); });
-          b.setAttribute("aria-pressed", "true");
-          renderWritings(b.getAttribute("data-wfilter"));
-        });
-      } else if (wFilters) {
-        wFilters.hidden = true;
-      }
-      renderWritings("all");
-    }
-  }
-
-  if (wGrid) wGrid.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-wi]"); if (!b || !modal) return;
-    var w = writings[Number(b.getAttribute("data-wi"))]; if (!w) return;
-    var items = (w.items || []).filter(function (it) { return it && (pick(it.text) || it.image); });
-    $("#modalCat").textContent = [wKind(w), w.series ? pick(w.series) : "", w.date ? pick(w.date) : "", w.brand ? pick(w.brand) : ""].filter(Boolean).join(" · ");
-    $("#modalTitle").textContent = pick(w.title);
-    $("#modalMedia").innerHTML = "";
-    $("#modalMedia").style.display = "none";
-    if (items.length) {
-      var html = pick(w.text) ? '<p class="m-lead">' + esc(pick(w.text)) + '</p>' : "";
-      items.forEach(function (it) {
-        html += '<figure class="m-item">' +
-          (it.image ? '<img src="' + BASE + it.image + '" alt="" loading="lazy">' : '') +
-          '<figcaption>' + (it.date ? '<span class="w-brand">' + esc(pick(it.date)) + '</span>' : '') +
-          (pick(it.text) ? '<p>' + esc(pick(it.text)) + '</p>' : '') + '</figcaption></figure>';
+  if (writeGrid) {
+    renderWritings("all");
+    var kinds = [];
+    writings.forEach(function (w) { var k = pick(w.kind); if (k && kinds.indexOf(k) < 0) kinds.push(k); });
+    if (writeFilters && kinds.length > 1) {
+      writeFilters.innerHTML = '<button class="chip" aria-pressed="true" data-wfilter="all">' + T.all + '</button>' +
+        kinds.map(function (k) { return '<button class="chip" aria-pressed="false" data-wfilter="' + esc(k) + '">' + esc(k) + '</button>'; }).join("");
+      writeFilters.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-wfilter]"); if (!b) return;
+        $$(".chip", writeFilters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        renderWritings(b.getAttribute("data-wfilter"));
+        revealAll(writeGrid);
       });
-      $("#modalBody").innerHTML = html;
-      $("#modalBody").style.whiteSpace = "normal";
-    } else {
-      $("#modalBody").textContent = pick(w.text) || pick(w.excerpt);
-      $("#modalBody").style.whiteSpace = "pre-line";
-    }
-    var lnk = $("#modalLink");
-    if (w.url) { lnk.href = w.url; lnk.hidden = false; lnk.textContent = LANG === "ar" ? "المشروع" : "View project"; } else { lnk.hidden = true; }
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    $("#modalClose").focus();
-  });
+    } else if (writeFilters) { writeFilters.hidden = true; }
+    writeGrid.addEventListener("click", function (e) {
+      var b = e.target.closest(".write__more"); if (!b) return;
+      var card = b.closest(".write"); var open = card.classList.toggle("is-open");
+      b.innerHTML = (open ? T.less : T.read) + ' <span aria-hidden="true">' + (open ? "−" : "＋") + '</span>';
+    });
+  }
 
   /* ---------- blog ---------- */
-  var bGrid = document.getElementById("blogGrid");
-  var bSection = document.getElementById("blog");
+  var blogList = $("#blogList");
   var posts = (C.blog || []).filter(function (p) { return p && pick(p.title) && p.url; });
-  if (bGrid && bSection) {
-    if (!posts.length) {
-      bSection.hidden = true;
-    } else {
-      bSection.hidden = false;
-      bGrid.innerHTML = posts.map(function (p) {
-        var series = p.series ? pick(p.series) : "";
-        return '<a class="blog-item" href="' + p.url + '" target="_blank" rel="noopener" data-reveal>' +
-          '<span class="blog-meta">' +
-            (series ? '<span class="blog-series">' + series + '</span>' : '') +
-            (p.date ? '<span class="blog-date">' + pick(p.date) + '</span>' : '') +
+  if (blogList) {
+    if (!posts.length) { var bs = $("#blog"); if (bs) bs.hidden = true; }
+    else {
+      blogList.innerHTML = posts.map(function (p) {
+        return '<a class="blog-item" href="' + esc(p.url) + '" target="_blank" rel="noopener" data-reveal>' +
+          '<span class="blog-item__meta">' +
+            (pick(p.series) ? '<span class="blog-item__series">' + esc(pick(p.series)) + '</span>' : "") +
+            (pick(p.date) ? '<span>' + esc(pick(p.date)) + '</span>' : "") +
           '</span>' +
-          '<h3>' + pick(p.title) + '</h3>' +
-          (p.excerpt ? '<p>' + pick(p.excerpt) + '</p>' : '') +
-          '<span class="blog-go">' + (LANG === "ar" ? "اقرأ المقال" : "Read the article") +
-            ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
-          '</a>';
+          '<h3>' + esc(pick(p.title)) + '</h3>' +
+          '<p>' + esc(pick(p.excerpt)) + '</p>' +
+          '<span class="blog-item__go">' + T.readArticle + ' <span aria-hidden="true">↗</span></span>' +
+        '</a>';
       }).join("");
-      observeReveals();
-    }
-  }
-
-  /* ---------- testimonials ---------- */
-  var tGrid = document.getElementById("testimonialGrid");
-  var tSection = document.getElementById("testimonials");
-  var testis = (C.testimonials || []).filter(function (t) { return t && (pick(t.text) || ""); });
-  if (tGrid && tSection) {
-    if (!testis.length) {
-      tSection.hidden = true;
-    } else {
-      tSection.hidden = false;
-      tGrid.innerHTML = testis.map(function (t) {
-        var name = pick(t.name) || "";
-        var initial = name.trim().charAt(0) || "•";
-        var role = t.role ? pick(t.role) : "";
-        return '<figure class="testi" data-reveal>' +
-          '<blockquote>' + (pick(t.text) || "").replace(/</g, "&lt;") + '</blockquote>' +
-          '<figcaption><span class="avatar" aria-hidden="true">' + initial + '</span>' +
-          '<span><b>' + name + '</b>' + (role ? '<small>' + role + '</small>' : '') + '</span></figcaption>' +
-          '</figure>';
-      }).join("");
-      observeReveals();
     }
   }
 
   /* ---------- achievements ---------- */
-  var aGrid = document.getElementById("achievementGrid");
-  var aSection = document.getElementById("achievements");
+  var achGrid = $("#achGrid"), achFilters = $("#achFilters");
   var achs = (C.achievements || []).filter(function (a) { return a && pick(a.title); });
-  if (aGrid && aSection) {
-    if (!achs.length) {
-      aSection.hidden = true;
-    } else {
-      aSection.hidden = false;
-      aGrid.innerHTML = achs.map(function (a) {
-        var media = a.image
-          ? '<figure class="ach-media"><img src="' + BASE + a.image + '" alt="" loading="lazy" decoding="async"></figure>'
-          : "";
-        var meta = (a.kind ? '<span class="ach-kind">' + pick(a.kind) + '</span>' : '') +
-                   (a.year ? '<span class="ach-year">' + pick(a.year) + '</span>' : '');
-        return '<article class="ach' + (media ? ' has-media' : '') + '" data-reveal>' + media +
-          '<div class="ach-body">' +
-          (meta ? '<div class="ach-meta">' + meta + '</div>' : '') +
-          (a.org ? '<span class="ach-org">' + pick(a.org) + '</span>' : '') +
-          '<h3>' + pick(a.title) + '</h3>' +
-          (a.note ? '<p>' + pick(a.note) + '</p>' : '') +
-          '</div></article>';
-      }).join("");
-      observeReveals();
+  function achCard(a) {
+    return '<article class="ach" data-reveal>' +
+      '<div class="ach__top">' +
+        (pick(a.kind) ? '<span class="ach__kind">' + esc(pick(a.kind)) + '</span>' : "<span></span>") +
+        (pick(a.year) ? '<span>' + esc(pick(a.year)) + '</span>' : "") +
+      '</div>' +
+      '<h3>' + esc(pick(a.title)) + '</h3>' +
+      (pick(a.org) ? '<p style="color:var(--gold)">' + esc(pick(a.org)) + '</p>' : "") +
+      (pick(a.note) ? '<p>' + esc(pick(a.note)) + '</p>' : "") +
+    '</article>';
+  }
+  if (achGrid) {
+    var section = $("#achievements");
+    if (!achs.length) { if (section) section.hidden = true; }
+    else {
+      achGrid.innerHTML = achs.map(achCard).join("");
+      var akinds = [];
+      achs.forEach(function (a) { var k = pick(a.kind); if (k && akinds.indexOf(k) < 0) akinds.push(k); });
+      if (achFilters && akinds.length > 1) {
+        achFilters.innerHTML = '<button class="chip" aria-pressed="true" data-afilter="all">' + T.all + '</button>' +
+          akinds.map(function (k) { return '<button class="chip" aria-pressed="false" data-afilter="' + esc(k) + '">' + esc(k) + '</button>'; }).join("");
+        achFilters.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-afilter]"); if (!b) return;
+          $$(".chip", achFilters).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          var f = b.getAttribute("data-afilter");
+          achGrid.innerHTML = achs.filter(function (a) { return f === "all" || pick(a.kind) === f; }).map(achCard).join("");
+          revealAll(achGrid);
+        });
+      } else if (achFilters) { achFilters.hidden = true; }
     }
   }
 
-  /* ---------- modal ---------- */
-  var modal = $("#projectModal");
-  function openModal(i) {
-    var p = projects[i]; if (!modal || !p) return;
-    $("#modalCat").textContent = p.cat + (p.year ? " · " + p.year : "");
-    $("#modalTitle").textContent = p.title;
-    $("#modalBody").textContent = p.body || p.summary;
-    $("#modalMedia").style.display = "";
-    $("#modalBody").style.whiteSpace = "";
-    $("#modalMedia").innerHTML = p.image ? '<img src="' + BASE + p.image + '" alt="' + p.title + '">' : '<span class="ph">' + T.photoHint + '</span>';
-    var lnk = $("#modalLink");
-    if (p.link) { lnk.href = p.link; lnk.hidden = false; } else { lnk.hidden = true; }
-    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    $("#modalClose").focus();
+  /* ---------- testimonials ---------- */
+  var testiGrid = $("#testiGrid");
+  var testis = (C.testimonials || []).filter(function (t) { return t && pick(t.text); });
+  if (testiGrid) {
+    var tsec = $("#testimonials");
+    if (!testis.length) { if (tsec) tsec.hidden = true; }
+    else {
+      testiGrid.innerHTML = testis.map(function (t) {
+        var initial = (pick(t.name) || "?").trim().charAt(0);
+        return '<figure class="testi" data-reveal><blockquote>' + esc(pick(t.text)) + '</blockquote>' +
+          '<figcaption><span class="avatar" aria-hidden="true">' + esc(initial) + '</span><span>' +
+          '<strong style="display:block;color:var(--ink)">' + esc(pick(t.name)) + '</strong>' + esc(pick(t.role)) +
+          '</span></figcaption></figure>';
+      }).join("");
+    }
   }
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+
+  /* ---------- accounts ---------- */
+  var accGrid = $("#accGrid");
+  if (accGrid) {
+    var accs = (C.accounts || []).filter(function (a) { return a && a.url; });
+    accGrid.innerHTML = accs.map(function (a) {
+      return '<a class="acc" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-reveal>' +
+        '<span class="acc__top"><span class="acc__icon">' + (ICONS[a.id] || ICONS.globe) + '</span>' +
+        '<span class="acc__platform">' + esc(pick(a.platform)) + '</span></span>' +
+        '<span class="acc__name">' + esc(pick(a.name)) + '</span>' +
+        (a.handle ? '<span class="acc__handle" dir="ltr">' + esc(a.handle) + '</span>' : "") +
+        (pick(a.line) ? '<span class="acc__line">' + esc(pick(a.line)) + '</span>' : "") +
+        '<span class="acc__go">' + T.visit + ' <span aria-hidden="true">↗</span></span>' +
+        '</a>';
+    }).join("");
   }
-  if (grid) grid.addEventListener("click", function (e) {
-    var el = e.target.closest("[data-index]");
-    if (el) openModal(Number(el.getAttribute("data-index")));
-  });
-  if (modal) {
-    $("#modalClose").addEventListener("click", closeModal);
-    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+  /* ---------- about + hero copy ---------- */
+  var AB = C.about || {};
+  function setTxt(sel, val) { var el = $(sel); if (el && val) el.textContent = val; }
+  setTxt("#aboutWho", pick(AB.who));
+  setTxt("#aboutBackground", pick(AB.background));
+  setTxt("#aboutPhilosophy", pick(AB.philosophy));
+  setTxt("#aboutDifference", pick(AB.difference));
+  var expBox = $("#aboutExpertise");
+  if (expBox) {
+    var exp = AB.expertise ? (AB.expertise[LANG] || AB.expertise.ar || []) : [];
+    expBox.innerHTML = exp.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    if (!exp.length) { var wrap = expBox.closest(".ablock"); if (wrap) wrap.hidden = true; }
+  }
+  var heroIntro = $(".hero__intro");
+  if (heroIntro && C.bio) {
+    var first = (C.bio[LANG] || C.bio.ar || [])[0];
+    if (first) heroIntro.textContent = first;
+  }
+
+  /* ---------- whatsapp ---------- */
+  var wa = $("#waLink");
+  if (wa && C.whatsapp) {
+    var wmsg = encodeURIComponent(isAr ? "مرحبا فرحة، وصلت لموقعك وحابة أتكلم معاكي عن مشروع." : "Hi Farha, I found your site and would like to talk about a project.");
+    wa.href = "https://wa.me/" + String(C.whatsapp).replace(/[^0-9]/g, "") + "?text=" + wmsg;
+    wa.hidden = false;
   }
 
   /* ---------- contact form ---------- */
   var form = $("#contactForm");
   if (form) {
-    var status = $("#formStatus");
-    var btn = $("#submitBtn");
-    var label = btn ? btn.querySelector("span") : null;
-    var btnText = label ? label.textContent : "";
+    var msg = $("#formMsg");
+    var mailFallback = $("#mailFallback");
+    if (mailFallback && C.email) {
+      mailFallback.innerHTML = T.fallback + ' <a href="mailto:' + C.email + '">' + C.email + "</a>";
+    }
     function fieldOf(input) { return input.closest(".field"); }
-    function err(input, msg) {
+    function setErr(input, text) {
       var f = fieldOf(input); if (!f) return;
-      f.classList.toggle("has-error", !!msg);
-      var e = f.querySelector(".err"); if (e) e.textContent = msg || "";
-    }
-    function mailtoFallback(subject, message, name, email) {
-      return "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(message + "\n\n" + name + "\n" + email);
-    }
-    function showError(extra, link) {
-      if (!status) return;
-      status.className = "form-status is-err";
-      status.innerHTML = "";
-      status.appendChild(document.createTextNode(extra + " "));
-      var a = document.createElement("a");
-      a.href = link; a.style.textDecoration = "underline"; a.style.fontWeight = "500";
-      a.textContent = LANG === "ar" ? "ابعتها من بريدك" : "send it from your email";
-      status.appendChild(a);
+      var e = f.querySelector(".field__err");
+      if (text) { f.classList.add("has-error"); if (e) e.textContent = text; }
+      else { f.classList.remove("has-error"); if (e) e.textContent = ""; }
     }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var name = form.name, email = form.email, subject = form.subject, message = form.message;
+      var name = form.querySelector('[name="name"]');
+      var email = form.querySelector('[name="email"]');
+      var subject = form.querySelector('[name="subject"]');
+      var message = form.querySelector('[name="message"]');
       var ok = true;
-      [name, subject, message].forEach(function (i) {
-        if (!i.value.trim()) { err(i, T.required); ok = false; } else err(i, "");
+      [name, subject, message].forEach(function (el) {
+        if (!el) return;
+        if (!el.value.trim()) { setErr(el, T.required); ok = false; } else setErr(el, "");
       });
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { err(email, T.badEmail); ok = false; } else err(email, "");
-      if (message.value.trim().length < 10) { err(message, T.shortMsg); ok = false; }
-      if (!ok) { var bad = form.querySelector(".has-error input,.has-error textarea"); if (bad) bad.focus(); return; }
-
-      var link = mailtoFallback(subject.value.trim(), message.value.trim(), name.value.trim(), email.value.trim());
-      var key = (C.formKey || "").trim();
-
-      if (key && key !== "WEB3FORMS_KEY_HERE") {
-        if (btn) btn.disabled = true;
-        if (label) label.textContent = T.sending;
-        if (status) { status.className = "form-status"; status.textContent = ""; }
-        fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: key,
-            name: name.value.trim(),
-            email: email.value.trim(),
-            replyto: email.value.trim(),
-            subject: (LANG === "ar" ? "رسالة من موقع فرحة: " : "Message from the portfolio: ") + subject.value.trim(),
-            from_name: (LANG === "ar" ? "موقع فرحة مؤمن" : "Farha Amin site"),
-            message: message.value.trim()
-          })
-        }).then(function (r) { return r.json(); }).then(function (data) {
-          if (data && (data.success === true || data.success === "true")) {
-            if (status) { status.className = "form-status is-ok"; status.textContent = T.sent; }
-            form.reset();
-          } else {
-            showError(T.failed, link);
-          }
-        }).catch(function () {
-          showError(T.failed, link);
-        }).then(function () {
-          if (btn) btn.disabled = false;
-          if (label) label.textContent = btnText;
-        });
-        return;
+      if (email) {
+        if (!email.value.trim()) { setErr(email, T.required); ok = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setErr(email, T.email); ok = false; }
+        else setErr(email, "");
       }
+      if (!ok) return;
 
-      /* no Web3Forms key yet: never pretend it sent. Show the truth and
-         open the visitor's mail app with the message ready to send. */
-      if (status) {
-        status.className = "form-status is-err";
-        status.textContent = T.notActive;
-      }
-      window.setTimeout(function () { window.location.href = link; }, 400);
-    });
-    $$("input,textarea", form).forEach(function (i) {
-      i.addEventListener("input", function () {
-        var f = fieldOf(i);
-        if (f && f.classList.contains("has-error")) err(i, "");
+      var btn = form.querySelector('button[type="submit"]');
+      var old = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = T.sending; }
+      if (msg) { msg.hidden = true; msg.className = "form__msg"; }
+
+      var data = new FormData();
+      data.append("access_key", C.formKey || "");
+      data.append("name", name ? name.value.trim() : "");
+      data.append("email", email ? email.value.trim() : "");
+      data.append("subject", subject ? subject.value.trim() : "");
+      data.append("message", message ? message.value.trim() : "");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data
+      }).then(function (r) { return r.json(); }).then(function (json) {
+        if (json && json.success) {
+          if (msg) { msg.textContent = T.okMsg; msg.className = "form__msg form__msg--ok"; msg.hidden = false; }
+          form.reset();
+        } else {
+          throw new Error((json && json.message) || "failed");
+        }
+      }).catch(function () {
+        if (msg) { msg.textContent = T.errMsg; msg.className = "form__msg form__msg--err"; msg.hidden = false; }
+      }).then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = old; }
       });
     });
   }
-
-  /* ---------- chrome: nav, menu, progress, reveal ---------- */
-  var head = $(".site-head"), prog = $(".progress i");
-  function onScroll() {
-    var y = window.scrollY || 0;
-    if (head) head.classList.toggle("is-stuck", y > 12);
-    if (prog) {
-      var h = document.documentElement.scrollHeight - window.innerHeight;
-      prog.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
-    }
-  }
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  var burger = $("#burger");
-  if (burger) burger.addEventListener("click", function () {
-    var open = document.body.classList.toggle("menu-open");
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    document.body.style.overflow = open ? "hidden" : "";
-    $$("#mobileMenu a").forEach(function (a, i) { a.style.transitionDelay = (0.05 + i * 0.05) + "s"; });
-  });
-  $$("#mobileMenu a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      document.body.classList.remove("menu-open");
-      if (burger) burger.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    });
-  });
-
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }) : null;
-  function observeReveals() {
-    $$("[data-reveal]").forEach(function (el) { if (io) io.observe(el); else el.classList.add("in"); });
-  }
-  $$(".section .h2, .about-body p, .strengths, .about-figure, .svc, .contact-direct a, .form, .social-band h2").forEach(function (el, i) {
-    if (!el.hasAttribute("data-reveal")) { el.setAttribute("data-reveal", ""); el.style.transitionDelay = ((i % 4) * 0.06) + "s"; }
-  });
-  observeReveals();
-
-  /* ---------- cursor ---------- */
-  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
-  if (fine) {
-    var dot = document.createElement("div"); dot.className = "cursor";
-    var ring = document.createElement("div"); ring.className = "cursor-ring";
-    document.body.append(dot, ring);
-    document.body.classList.add("cursor-on");
-    var cx = window.innerWidth / 2, cy = window.innerHeight / 2, rx = cx, ry = cy;
-    window.addEventListener("mousemove", function (e) {
-      cx = e.clientX; cy = e.clientY;
-      dot.style.transform = "translate(" + (cx - 3.5) + "px," + (cy - 3.5) + "px)";
-    });
-    (function loop() {
-      rx += (cx - rx) * 0.16; ry += (cy - ry) * 0.16;
-      ring.style.transform = "translate(" + (rx - 17) + "px," + (ry - 17) + "px)";
-      requestAnimationFrame(loop);
-    })();
-    $$("a,button,.card,.svc").forEach(function (el) {
-      el.addEventListener("mouseenter", function () { document.body.classList.add("cursor-grow"); });
-      el.addEventListener("mouseleave", function () { document.body.classList.remove("cursor-grow"); });
-    });
-  }
-
-  /* ---------- misc ---------- */
-  var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-  if (/[?&]edit=1/.test(location.search)) document.body.classList.add("edit");
 })();

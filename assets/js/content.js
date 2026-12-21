@@ -29,7 +29,9 @@ const CONTENT = {
     { id: "facebook",  label: { ar: "فيسبوك (شخصي)", en: "Facebook (personal)" }, url: "https://www.facebook.com/share/14xg9KTfXWa/?mibextid=wwXIfr" },
     { id: "facebook",  label: { ar: "فيسبوك (جرافيك)", en: "Facebook (graphics)" }, url: "https://www.facebook.com/share/1H2GRShzEJ/?mibextid=wwXIfr" },
     { id: "tiktok",    label: { ar: "تيك توك (محتوى)", en: "TikTok (content)" }, url: "https://www.tiktok.com/@farha.amin311" },
-    { id: "behance",   label: { ar: "بيهانس", en: "Behance" }, url: "https://www.behance.net/farha_moumen_shaban" }
+    { id: "behance",   label: { ar: "بيهانس", en: "Behance" }, url: "https://www.behance.net/farha_moumen_shaban" },
+    { id: "youtube",   label: { ar: "عالم فرحه | Life With Farah", en: "Life With Farah" }, url: "https://youtube.com/channel/UCGLjqN-OT4Kmag4qZaR9ekg" },
+    { id: "globe",     label: { ar: "موقع عالم لونا الملون", en: "Luna's Colorful World site" }, url: "https://farha-moumen.github.io/" }
   ],
 
   /* ---------- ٣-ب. الحسابات: كارت لكل حساب ---------- */
@@ -99,6 +101,22 @@ const CONTENT = {
       url: "https://www.behance.net/farha_moumen_shaban"
     },
     {
+      id: "youtube",
+      platform: { ar: "يوتيوب", en: "YouTube" },
+      name: { ar: "عالم فرحه | Life With Farah", en: "Life With Farah" },
+      handle: "UCGLjqN-OT4Kmag4qZaR9ekg",
+      line: { ar: "قناة شخصية — يومياتي ورحلتي في تطوير نفسي.", en: "A personal channel: my days and my journey of self-development." },
+      url: "https://youtube.com/channel/UCGLjqN-OT4Kmag4qZaR9ekg"
+    },
+    {
+      id: "globe",
+      platform: { ar: "موقع", en: "Website" },
+      name: { ar: "موقع عالم لونا الملون", en: "Luna's Colorful World site" },
+      handle: "farha-moumen.github.io",
+      line: { ar: "موقع قناة عالم لونا الملون.", en: "The website for the Luna's Colorful World channel." },
+      url: "https://farha-moumen.github.io/"
+    },
+    {
       id: "blog",
       platform: { ar: "المدونة", en: "Blog" },
       name: { ar: "فرحة مؤمن", en: "Farha Moumen Shaban" },
@@ -120,6 +138,31 @@ const CONTENT = {
       "I work with brands and personal accounts, and I run training programmes in writing and design. I also make children's content in Egyptian Arabic for the channel Luna's Colorful World.",
       "I volunteer with Team Meco, I founded Team El-Abakra, I'm one of Sohag's content and character models, and I write short story-style content."
     ]
+  },
+
+  /* ---------- ٤-ب. «عني»: خمس خانات ---------- */
+  /* كل خانة نص قصير. أي خانة فاضية بتختفي من الصفحة. */
+  about: {
+    who: {
+      ar: "أنا فرحة. بكتب إعلانات ومحتوى، وبصمّم، وبدرّب. بدأت بفكرة بسيطة: الكلام لو واضح، الناس تفهمك وتثق فيك. ومن ساعتها ماشية على ده.",
+      en: "I'm Farha. I write ads and content, I design, and I train. I started from a simple idea: when the words are clear, people get you and trust you. I've stuck to that since."
+    },
+    background: {
+      ar: "بشتغل مع براندات وحسابات شخصية، وبعمل برامج تدريب في الكتابة والتصميم. متطوعة في تيم ميكو، ومؤسس «تيم العباقرة»، ومن نماذج المحتوى والشخصيات في سوهاج، وبكتب محتوى قصصي قصير.",
+      en: "I work with brands and personal accounts, and I run training programmes in writing and design. I volunteer with Team Meco, I founded Team El-Abakra, I'm one of Sohag's content and character models, and I write short story-style content."
+    },
+    expertise: {
+      ar: ["كتابة المحتوى والإعلانات", "تصميم جرافيك", "محتوى سوشيال ميديا", "محتوى أطفال بالعامية المصرية", "برامج تدريب"],
+      en: ["Content and ad writing", "Graphic design", "Social media content", "Children's content in Egyptian Arabic", "Training programmes"]
+    },
+    philosophy: {
+      ar: "«الكلام لو واضح، الناس تفهمك وتثق فيك.» و«مش كل إنجاز لازم يكون شهادة أو رقم.»",
+      en: "\"When the words are clear, people get you and trust you.\" And \"not every achievement has to be a certificate or a number.\""
+    },
+    difference: {
+      ar: "بكتب وبصمّم وبدرب: الفكرة والكلام والشكل بيطلعوا من مكان واحد، مش من تلاتة.",
+      en: "I write, I design and I train: the idea, the words and the look come out of one place, not three."
+    }
   },
 
   /* ---------- ٥. الأعمال ---------- */
@@ -221,6 +264,84 @@ const CONTENT = {
       summary: { ar: "كارت بيزنس — تصميم", en: "A business card in a dark design with a photo and type." },
       body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234923641/Card-design"
+    },
+    {
+      title:   { ar: "عالم لونا الملون", en: "Luna's Colorful World" },
+      category:{ ar: "محتوى أطفال", en: "Children's content" },
+      image:   "",
+      summary: { ar: "قناة حواديت أطفال بالعامية المصرية", en: "A children's storytelling channel in Egyptian Arabic" },
+      body:    { ar: "حواديت قبل النوم مع لونا وأصحابها، للأطفال من سنتين لست سنين.", en: "Bedtime stories with Luna and her friends, for children aged two to six." },
+      link:    "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA"
+    },
+    {
+      title:   { ar: "محاضرة كتابة المحتوى", en: "Content writing lecture" },
+      category:{ ar: "محتوى تعليمي", en: "Educational" },
+      image:   "",
+      summary: { ar: "محاضرة في أكاديمية تفكيري ٢٠٢٢", en: "A lecture at Tafteery Academy, 2022" },
+      body:    { ar: "محاضرة عن كتابة المحتوى ومحاورها: العنوان، المقدمة، الجسم، الخاتمة، والطلب.", en: "A lecture on content writing and its five pillars: headline, intro, body, closing and the call to action." },
+      link:    ""
+    }
+  ],
+
+  /* ---------- ٥-ب. الخدمات (٨ تصنيفات) ---------- */
+  /* icon: اسم الأيقونة | title: اسم الخدمة | short: سطر قصير | detail: تفاصيل
+     href: القسم اللي الخدمة بتوديه (#work / #writings / #achievements / #contact / #accounts) */
+  services: [
+    {
+      icon: "pen",
+      title:  { ar: "كتابة المحتوى", en: "Content writing" },
+      short:  { ar: "محتوى صفحات ومقالات", en: "Pages and articles" },
+      detail: { ar: "بكتب محتوى الصفحات والمقالات: عنوان، مقدمة، جسم، خاتمة، وطلب واضح.", en: "Page and article copy: headline, intro, body, closing and a clear call to action." },
+      href: "#writings"
+    },
+    {
+      icon: "quote",
+      title:  { ar: "كتابة الإعلانات", en: "Copywriting" },
+      short:  { ar: "كوبي إعلانات وكابشنات", en: "Ad copy and captions" },
+      detail: { ar: "كوبي إعلانات عروض وخصومات، وكابشنات سوشيال ميديا، وتاجلاينات.", en: "Copy for offers and discounts, social captions, and ad taglines." },
+      href: "#writings"
+    },
+    {
+      icon: "palette",
+      title:  { ar: "تصميم جرافيك", en: "Graphic design" },
+      short:  { ar: "إعلانات وهويات وكوفرات", en: "Ads, identity, covers" },
+      detail: { ar: "إعلانات سوشيال ميديا، لوجو وهوية، كوفرات كتب وبلانرات ومطبوعات.", en: "Social media ads, logos and identity, book and planner covers, print." },
+      href: "#work"
+    },
+    {
+      icon: "grid",
+      title:  { ar: "محتوى سوشيال ميديا", en: "Social media content" },
+      short:  { ar: "بوست كامل: فكرة وكلام وتصميم", en: "A full post: idea, words, design" },
+      detail: { ar: "البوست كامل مع بعض: الفكرة، الكلام، والتصميم.", en: "The whole post together: the idea, the words and the design." },
+      href: "#work"
+    },
+    {
+      icon: "book",
+      title:  { ar: "محتوى تعليمي", en: "Educational content" },
+      short:  { ar: "محاضرات ومحتوى تدريبي", en: "Lectures and training material" },
+      detail: { ar: "محاضرة كتابة المحتوى في أكاديمية تفكيري ٢٠٢٢، ومحتوى تدريبي.", en: "The content writing lecture at Tafteery Academy 2022, and training material." },
+      href: "#achievements"
+    },
+    {
+      icon: "star",
+      title:  { ar: "محتوى أطفال", en: "Children's content" },
+      short:  { ar: "قصص بالعامية المصرية", en: "Stories in Egyptian Arabic" },
+      detail: { ar: "حواديت قبل النوم على قناة «عالم لونا الملون»، للأطفال من سنتين لست سنين.", en: "Bedtime stories on Luna's Colorful World, for children aged two to six." },
+      href: "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA"
+    },
+    {
+      icon: "users",
+      title:  { ar: "برامج تدريب", en: "Training programmes" },
+      short:  { ar: "تدريب في الكتابة والتصميم", en: "Training in writing and design" },
+      detail: { ar: "برامج تدريب في الكتابة والتصميم.", en: "Training programmes in writing and design." },
+      href: "#achievements"
+    },
+    {
+      icon: "spark",
+      title:  { ar: "استشارات إبداعية", en: "Creative consulting" },
+      short:  { ar: "توجيه ومراجعة للمحتوى", en: "Direction and review" },
+      detail: { ar: "توجيه ومراجعة للمحتوى والتصميم.", en: "Direction and review for content and design." },
+      href: "#contact"
     }
   ],
 
@@ -362,12 +483,14 @@ const CONTENT = {
     {
       org:   { ar: "أكاديمية تفكيري", en: "Tafteery Academy" },
       title: { ar: "محاضرة «كتابة المحتوى»", en: "Content writing lecture" },
+      kind:  { ar: "محاضرة", en: "Lecture" },
       year:  { ar: "٢٠٢٢", en: "2022" },
       note:  { ar: "محاضرة عن كتابة المحتوى ومحاورها: العنوان، المقدمة، الجسم، الخاتمة، والطلب.", en: "A lecture on content writing and its five pillars: headline, intro, body, closing and the call to action." }
     },
     {
       org:   { ar: "مراكز شباب مصر بسوهاج", en: "Egypt Youth Centres, Sohag" },
       title: { ar: "شهادة تقدير — يوم معلومة", en: "Certificate of appreciation — Information Day" },
+      kind:  { ar: "شهادة", en: "Certificate" },
       year:  { ar: "٢٠٢١", en: "2021" },
       note:  { ar: "شهادة تقدير «لجهودكم المبذولة للارتقاء بالفريق الإعلامي لصفحة مراكز شباب مصر بسوهاج» خلال يوم معلومة، بتاريخ ١٢ مايو ٢٠٢١م.", en: "A certificate of appreciation for efforts to develop the media team's page for Egypt Youth Centres in Sohag during Information Day, dated 12 May 2021." }
     }
