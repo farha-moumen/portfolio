@@ -7,8 +7,8 @@
 const CONTENT = {
 
   /* ---------- ١. بياناتك الأساسية ---------- */
-  name:        { ar: "فرحة مؤمن",              en: "Farha Moumen" },
-  nameLatin:   { ar: "Farha Moumen",           en: "فرحة مؤمن" },
+  name:        { ar: "فرحة مؤمن",              en: "Farha Amin" },
+  nameLatin:   { ar: "Farha Amin",             en: "فرحة مؤمن" },
   role:        { ar: "كاتبة محتوى ومدربة إبداعية", en: "Content Writer & Creative Trainer" },
   email:       "Farhamoumen311@gmail.com",
   whatsapp:    "201005085989",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات، مثال: 201225158657 — لو فاضي الزر مش هيظهر */
@@ -39,7 +39,7 @@ const CONTENT = {
       "بشتغل على محتوى العلامات التجارية والحسابات الشخصية، وبقدّم برامج تدريبية في كتابة المحتوى والتصميم. وبصنع كمان محتوى أطفال بالعامية المصرية على قناة «عالم لونا الملون»."
     ],
     en: [
-      "I am Farha Moumen, a content writer and trainer. I started from a simple idea: clear words change a lot. Since then I have been writing, designing and teaching, always trying to make things easy to understand and easy on the eye.",
+      "I am Farha Amin, a content writer and trainer. I started from a simple idea: clear words change a lot. Since then I have been writing, designing and teaching, always trying to make things easy to understand and easy on the eye.",
       "I work on content for brands and personal accounts, and I run training programs in content writing and design. I also create children's content in Egyptian Arabic for the channel Luna's Colorful World."
     ]
   },

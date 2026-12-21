@@ -1,4 +1,4 @@
-# موقع فرحة مؤمن
+# موقع فرحة مؤمن (Farha Amin)
 
 لينك الموقع: https://farha-moumen.github.io/portfolio/
 
@@ -38,7 +38,7 @@
 كلهم في نفس الملف `assets/js/content.js`:
 
 ```
-name:  { ar: "فرحة مؤمن",  en: "Farha Moumen" },
+name:  { ar: "فرحة مؤمن",  en: "Farha Amin" },
 role:  { ar: "كاتبة محتوى ومدربة إبداعية", en: "Content Writer & Creative Trainer" },
 bio:   { ar: [ "الفقرة الأولى", "الفقرة الثانية" ], en: [ ... ] },
 ```
