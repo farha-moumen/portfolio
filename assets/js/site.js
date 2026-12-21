@@ -173,18 +173,38 @@
       wGrid.innerHTML = writings.map(function (w) {
         var title = pick(w.title);
         var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
-        var more = LANG === "ar" ? "اقرأ على فيسبوك" : "Read on Facebook";
+        var more = LANG === "ar" ? "على فيسبوك" : "On Facebook";
+        var readMore = LANG === "ar" ? "اقرأ النص كامل" : "Read the full text";
+        var full = pick(w.text) || excerpt;
         return '<article class="writing" data-reveal>' +
-          '<span class="w-date">' + (w.date || "") + '</span>' +
+          '<span class="w-date">' + (w.date ? pick(w.date) : "") + '</span>' +
           '<h3>' + title + '</h3>' +
           '<p>' + excerpt + '</p>' +
-          '<div class="w-more"><a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener">' + more +
+          '<div class="w-more"><button class="link-arrow" data-wi="' + writings.indexOf(w) + '">' + readMore + '</button>' +
+          ' <a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener" style="margin-inline-start:1.2rem;opacity:.65">' + more +
           ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>' +
+          '<span class="w-full" hidden>' + full.replace(/</g, "&lt;") + '</span>' +
           '</article>';
       }).join("");
       observeReveals();
     }
   }
+
+  if (wGrid) wGrid.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-wi]"); if (!b || !modal) return;
+    var w = writings[Number(b.getAttribute("data-wi"))]; if (!w) return;
+    $("#modalCat").textContent = w.date ? pick(w.date) : "";
+    $("#modalTitle").textContent = pick(w.title);
+    $("#modalBody").textContent = pick(w.text) || pick(w.excerpt);
+    $("#modalBody").style.whiteSpace = "pre-line";
+    $("#modalMedia").innerHTML = "";
+    $("#modalMedia").style.display = "none";
+    var lnk = $("#modalLink");
+    if (w.url) { lnk.href = w.url; lnk.hidden = false; lnk.textContent = LANG === "ar" ? "على فيسبوك" : "On Facebook"; } else { lnk.hidden = true; }
+    modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    $("#modalClose").focus();
+  });
 
   /* ---------- modal ---------- */
   var modal = $("#projectModal");
@@ -193,6 +213,8 @@
     $("#modalCat").textContent = p.cat + (p.year ? " · " + p.year : "");
     $("#modalTitle").textContent = p.title;
     $("#modalBody").textContent = p.body || p.summary;
+    $("#modalMedia").style.display = "";
+    $("#modalBody").style.whiteSpace = "";
     $("#modalMedia").innerHTML = p.image ? '<img src="' + BASE + p.image + '" alt="' + p.title + '">' : '<span class="ph">' + T.photoHint + '</span>';
     var lnk = $("#modalLink");
     if (p.link) { lnk.href = p.link; lnk.hidden = false; } else { lnk.hidden = true; }
