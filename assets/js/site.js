@@ -164,44 +164,79 @@
   /* ---------- writings ---------- */
   var wGrid = document.getElementById("writingGrid");
   var wSection = document.getElementById("writings");
+  var wFilters = document.getElementById("wFilters");
   var writings = (C.writings || []).filter(function (w) { return w && (w.url || pick(w.text) || (w.items && w.items.length)); });
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function wKind(w) { return w.kind ? pick(w.kind) : ""; }
+  function wCard(w, idx) {
+    var title = pick(w.title);
+    var brand = w.brand ? pick(w.brand) : "";
+    var series = w.series ? pick(w.series) : "";
+    var date = w.date ? pick(w.date) : "";
+    var kind = wKind(w);
+    var items = (w.items || []).filter(function (it) { return it && (pick(it.text) || it.image); });
+    var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
+    var more = LANG === "ar" ? "المشروع" : "View project";
+    var readMore = LANG === "ar" ? "اقرأ النص كامل" : "Read the full text";
+    var full = pick(w.text) || excerpt;
+    var cover = w.image || (items[0] && items[0].image) || "";
+    var media = cover
+      ? '<figure class="w-media' + (w.fit === "contain" ? " is-contain" : "") + '">' +
+        '<img src="' + BASE + cover + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+        (items.length > 1 ? '<span class="w-count">' + (LANG === "ar" ? items.length + " تصميمات" : items.length + " designs") + '</span>' : '') +
+        '</figure>'
+      : "";
+    var meta = (kind ? '<span class="w-kind">' + kind + '</span>' : '') +
+               (series ? '<span class="w-brand">' + series + '</span>' : '') +
+               (!series && brand ? '<span class="w-brand">' + brand + '</span>' : '');
+    var sub = (series && brand ? '<span class="w-brand">' + brand + '</span>' : '') ||
+              (date ? '<span class="w-brand">' + date + '</span>' : '');
+    var hasText = !!(pick(w.text) || items.length);
+    return '<article class="writing' + (media ? ' has-media' : '') + '" data-reveal>' + media +
+      '<div class="w-body">' +
+      (meta ? '<div class="w-meta">' + meta + '</div>' : '') +
+      '<h3>' + title + '</h3>' +
+      (sub ? '<span class="w-date">' + sub + '</span>' : '') +
+      '<p>' + excerpt + '</p>' +
+      '<div class="w-more">' +
+      (hasText ? '<button class="link-arrow" data-wi="' + idx + '">' + readMore + '</button>' : '') +
+      (w.url ? ' <a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener" style="margin-inline-start:1.2rem;opacity:.75">' +
+        (pick(w.text) || items.length ? more : (LANG === "ar" ? "اقرأ المقال" : "Read the article")) +
+        ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') +
+      '</div>' +
+      '<span class="w-full" hidden>' + full.replace(/</g, "&lt;") + '</span>' +
+      '</div></article>';
+  }
+  function renderWritings(filter) {
+    if (!wGrid) return;
+    var list = writings.map(function (w, i) { return { w: w, i: i }; }).filter(function (o) {
+      return filter === "all" || wKind(o.w) === filter;
+    });
+    wGrid.innerHTML = list.map(function (o) { return wCard(o.w, o.i); }).join("");
+    observeReveals();
+  }
   if (wGrid && wSection) {
     if (!writings.length) {
       wSection.hidden = true;
     } else {
       wSection.hidden = false;
-      wGrid.innerHTML = writings.map(function (w) {
-        var title = pick(w.title);
-        var brand = w.brand ? pick(w.brand) : "";
-        var kind = w.kind ? pick(w.kind) : "";
-        var items = (w.items || []).filter(function (it) { return it && (pick(it.text) || it.image); });
-        var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
-        var more = LANG === "ar" ? "المشروع" : "View project";
-        var readMore = LANG === "ar" ? "اقرأ النص كامل" : "Read the full text";
-        var full = pick(w.text) || excerpt;
-        var cover = w.image || (items[0] && items[0].image) || "";
-        var media = cover
-          ? '<figure class="w-media' + (w.fit === "contain" ? " is-contain" : "") + '">' +
-            '<img src="' + BASE + cover + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
-            (items.length > 1 ? '<span class="w-count">' + (LANG === "ar" ? items.length + " تصميمات" : items.length + " designs") + '</span>' : '') +
-            '</figure>'
-          : "";
-        var meta = (kind ? '<span class="w-kind">' + kind + '</span>' : '') +
-                   (brand ? '<span class="w-brand">' + brand + '</span>' : '');
-        return '<article class="writing' + (media ? ' has-media' : '') + '" data-reveal>' + media +
-          '<div class="w-body">' +
-          (meta ? '<div class="w-meta">' + meta + '</div>' : '') +
-          '<h3>' + title + '</h3>' +
-          '<p>' + excerpt + '</p>' +
-          '<div class="w-more"><button class="link-arrow" data-wi="' + writings.indexOf(w) + '">' + readMore + '</button>' +
-          (w.url ? ' <a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener" style="margin-inline-start:1.2rem;opacity:.65">' + more +
-          ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' : '') +
-          '</div>' +
-          '<span class="w-full" hidden>' + full.replace(/</g, "&lt;") + '</span>' +
-          '</div></article>';
-      }).join("");
-      observeReveals();
+      var kinds = [];
+      writings.forEach(function (w) { var k = wKind(w); if (k && kinds.indexOf(k) < 0) kinds.push(k); });
+      if (wFilters && kinds.length > 1) {
+        var allLabel = LANG === "ar" ? "الكل" : "All";
+        wFilters.innerHTML = [allLabel].concat(kinds).map(function (k, i) {
+          return '<button class="chip" data-wfilter="' + (i === 0 ? "all" : k) + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + k + '</button>';
+        }).join("");
+        wFilters.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-wfilter]"); if (!b) return;
+          [].forEach.call(wFilters.querySelectorAll("[data-wfilter]"), function (x) { x.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          renderWritings(b.getAttribute("data-wfilter"));
+        });
+      } else if (wFilters) {
+        wFilters.hidden = true;
+      }
+      renderWritings("all");
     }
   }
 
@@ -209,7 +244,7 @@
     var b = e.target.closest("[data-wi]"); if (!b || !modal) return;
     var w = writings[Number(b.getAttribute("data-wi"))]; if (!w) return;
     var items = (w.items || []).filter(function (it) { return it && (pick(it.text) || it.image); });
-    $("#modalCat").textContent = [w.kind ? pick(w.kind) : "", w.brand ? pick(w.brand) : ""].filter(Boolean).join(" · ");
+    $("#modalCat").textContent = [wKind(w), w.series ? pick(w.series) : "", w.date ? pick(w.date) : "", w.brand ? pick(w.brand) : ""].filter(Boolean).join(" · ");
     $("#modalTitle").textContent = pick(w.title);
     $("#modalMedia").innerHTML = "";
     $("#modalMedia").style.display = "none";
@@ -233,6 +268,32 @@
     document.body.style.overflow = "hidden";
     $("#modalClose").focus();
   });
+
+  /* ---------- blog ---------- */
+  var bGrid = document.getElementById("blogGrid");
+  var bSection = document.getElementById("blog");
+  var posts = (C.blog || []).filter(function (p) { return p && pick(p.title) && p.url; });
+  if (bGrid && bSection) {
+    if (!posts.length) {
+      bSection.hidden = true;
+    } else {
+      bSection.hidden = false;
+      bGrid.innerHTML = posts.map(function (p) {
+        var series = p.series ? pick(p.series) : "";
+        return '<a class="blog-item" href="' + p.url + '" target="_blank" rel="noopener" data-reveal>' +
+          '<span class="blog-meta">' +
+            (series ? '<span class="blog-series">' + series + '</span>' : '') +
+            (p.date ? '<span class="blog-date">' + pick(p.date) + '</span>' : '') +
+          '</span>' +
+          '<h3>' + pick(p.title) + '</h3>' +
+          (p.excerpt ? '<p>' + pick(p.excerpt) + '</p>' : '') +
+          '<span class="blog-go">' + (LANG === "ar" ? "اقرأ المقال" : "Read the article") +
+            ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+          '</a>';
+      }).join("");
+      observeReveals();
+    }
+  }
 
   /* ---------- testimonials ---------- */
   var tGrid = document.getElementById("testimonialGrid");
