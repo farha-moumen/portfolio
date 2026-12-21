@@ -274,6 +274,22 @@ const CONTENT = {
       link:    "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA"
     },
     {
+      title:   { ar: "بلانر رمضان ٢٠٢٥", en: "Ramadan 2025 planner" },
+      category:{ ar: "كوفرات ومطبوعات", en: "Covers & print" },
+      image:   "assets/img/archive/post25_1.jpg",
+      summary: { ar: "بلانر رمضان لمتابعة الصلوات والختمات والمهام", en: "A Ramadan planner for prayers, readings and daily tasks" },
+      body:    { ar: "بلانر رمضان ٢٠٢٥ — متابعة الصلوات وقراءة القرآن يوميًا، عدد الختمات، والمهام اليومية.", en: "A Ramadan 2025 planner: daily prayers and Qur'an reading, how many full readings you want to finish, and daily tasks." },
+      link:    ""
+    },
+    {
+      title:   { ar: "بلانر ٢٠٢٥ للبنات", en: "2025 planner for girls" },
+      category:{ ar: "كوفرات ومطبوعات", en: "Covers & print" },
+      image:   "assets/img/archive/post55_1.jpg",
+      summary: { ar: "بلانر لتنظيم الوقت ومتابعة الإنجازات", en: "A planner for time, goals and achievements" },
+      body:    { ar: "بلانر ٢٠٢٥: تنظيم الوقت، متابعة الإنجازات، وطاقة إيجابية كل يوم.", en: "A 2025 planner: time management, tracking achievements, and a positive note for every day." },
+      link:    ""
+    },
+    {
       title:   { ar: "محاضرة كتابة المحتوى", en: "Content writing lecture" },
       category:{ ar: "محتوى تعليمي", en: "Educational" },
       image:   "",
