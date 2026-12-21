@@ -18,6 +18,7 @@
       sent: "وصلت رسالتك. هرد عليك في أقرب وقت.",
       failed: "الإرسال ماحصلش. ممكن تبعتيلي على الإيميل مباشرة:",
       handing: "بنجهّز رسالتك...",
+      notActive: "الإرسال المباشر لسه مش متفعّل. فتحنالك بريدك برسالة جاهزة، اضغطي إرسال وهتوصلني.",
       required: "الخانة دي مطلوبة",
       badEmail: "اكتبي إيميل صحيح",
       shortMsg: "اكتبي رسالة أطول شوية"
@@ -31,6 +32,7 @@
       sent: "Your message is in. I will reply soon.",
       failed: "Sending did not work. You can email me directly:",
       handing: "Sending your message...",
+      notActive: "Direct sending is not switched on yet. I opened your email app with the message ready, press send and it reaches me.",
       required: "This field is required",
       badEmail: "Enter a valid email",
       shortMsg: "Please write a little more"
@@ -257,14 +259,13 @@
         return;
       }
 
-      /* no key configured: hand the real submission to FormSubmit, so the
-         visitor only sees the thank-you page when the message was accepted */
-      if (btn) btn.disabled = true;
-      if (label) label.textContent = T.sending;
-      if (status) { status.className = "form-status"; status.textContent = T.handing; }
-      var honey = form.querySelector('[name="_honey"]');
-      if (honey) honey.value = "";
-      window.setTimeout(function () { HTMLFormElement.prototype.submit.call(form); }, 120);
+      /* no Web3Forms key yet: never pretend it sent. Show the truth and
+         open the visitor's mail app with the message ready to send. */
+      if (status) {
+        status.className = "form-status is-err";
+        status.textContent = T.notActive;
+      }
+      window.setTimeout(function () { window.location.href = link; }, 400);
     });
     $$("input,textarea", form).forEach(function (i) {
       i.addEventListener("input", function () {
