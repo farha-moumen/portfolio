@@ -509,6 +509,22 @@ const CONTENT = {
         "assets/img/students/camp-6.jpg",
         "assets/img/students/camp-7.jpg"
       ]
+    },
+    {
+      org:   { ar: "كامب الجرافيك ديزاين", en: "Graphic design camp" },
+      title: { ar: "كامب الجرافيك ديزاين — ٧ أيام", en: "Graphic design camp — 7 days" },
+      kind:  { ar: "دورة/برنامج قدّمته", en: "Course / programme" },
+      year:  { ar: "٢٠٢٥", en: "2025" },
+      note:  { ar: "كامب مكثف ٧ أيام: ٦ أيام شغل جامد وتاسكات يومية، واليوم السابع مشروع تخرج. كله من الموبايل على Canva وPixellab.", en: "A 7-day intensive camp: six days of work and daily tasks, and a graduation project on day seven. All of it from a phone, on Canva and Pixellab." },
+      images: ["assets/img/archive/post15_1.jpg"]
+    },
+    {
+      org:   { ar: "حكاية محتوى", en: "Story of Content" },
+      title: { ar: "حكاية محتوى — ١٦ يوم", en: "Story of Content — 16 days" },
+      kind:  { ar: "دورة/برنامج قدّمته", en: "Course / programme" },
+      year:  { ar: "٢٠٢٥", en: "2025" },
+      note:  { ar: "١٦ يوم متواصلين من الكتابة والتعلم والإبداع، بتاسكات يومية على كتابة المحتوى.", en: "Sixteen straight days of writing, learning and making, with daily content-writing tasks." },
+      images: ["assets/img/archive/post34_1.jpg"]
     }
   ],
 
