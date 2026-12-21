@@ -161,6 +161,31 @@
   }
   render("all");
 
+  /* ---------- writings ---------- */
+  var wGrid = document.getElementById("writingGrid");
+  var wSection = document.getElementById("writings");
+  var writings = (C.writings || []).filter(function (w) { return w && w.url; });
+  if (wGrid && wSection) {
+    if (!writings.length) {
+      wSection.hidden = true;
+    } else {
+      wSection.hidden = false;
+      wGrid.innerHTML = writings.map(function (w) {
+        var title = pick(w.title);
+        var excerpt = pick(w.excerpt) || (pick(w.text) || "").slice(0, 180) + "…";
+        var more = LANG === "ar" ? "اقرأ على فيسبوك" : "Read on Facebook";
+        return '<article class="writing" data-reveal>' +
+          '<span class="w-date">' + (w.date || "") + '</span>' +
+          '<h3>' + title + '</h3>' +
+          '<p>' + excerpt + '</p>' +
+          '<div class="w-more"><a class="link-arrow" href="' + w.url + '" target="_blank" rel="noopener">' + more +
+          ' <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>' +
+          '</article>';
+      }).join("");
+      observeReveals();
+    }
+  }
+
   /* ---------- modal ---------- */
   var modal = $("#projectModal");
   function openModal(i) {
