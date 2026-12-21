@@ -70,12 +70,15 @@
     dribbble: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M5 8.5c4.5 1 9.5.6 12.8-1.4M4.2 14.6c3.6-1.4 8.4-1.4 11.6 2.6M9.5 4.2c3 3.4 5.2 8.4 5.6 13.4"/></svg>',
     github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.8 1a9.5 9.5 0 015 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6 1 .6 2v3c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>'
   };
-  var socials = (C.socials || []).filter(function (s) { return s.url; });
+  var allSocials = (C.socials || []).filter(function (s) { return s.url; });
+  var seen = {};
+  var socials = allSocials.filter(function (s) { if (seen[s.id]) return false; seen[s.id] = 1; return true; });
   function socialNode(s, cls) {
     var a = document.createElement("a");
     a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-    a.className = cls; a.setAttribute("aria-label", s.label); a.title = s.label;
-    a.innerHTML = (ICONS[s.id] || "") + (cls === "social-pill" ? "<span>" + s.label + "</span>" : "");
+    var name = pick(s.label) || s.id;
+    a.className = cls; a.setAttribute("aria-label", name); a.title = name;
+    a.innerHTML = (ICONS[s.id] || "");
     return a;
   }
   $$("[data-socials]").forEach(function (box) {
@@ -85,10 +88,11 @@
     socials.forEach(function (s) { box.appendChild(socialNode(s, "icon-btn")); });
   });
   $$("[data-socials-list]").forEach(function (box) {
-    socials.forEach(function (s) {
+    allSocials.forEach(function (s) {
       var a = document.createElement("a");
-      a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", s.label);
-      a.innerHTML = (ICONS[s.id] || "") + "<span>" + s.label + "</span>";
+      var name = pick(s.label) || s.id;
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", name);
+      a.innerHTML = (ICONS[s.id] || "") + "<span>" + name + "</span>";
       box.appendChild(a);
     });
   });

@@ -15,18 +15,17 @@ const CONTENT = {
 
   /* ---------- ٢. صورتك الشخصية ---------- */
   /* ارفعي الصورة في فولدر assets/img باسم portrait.jpg وبعدين اكتبي المسار هنا */
-  photo:       "",   /* مثال: "assets/img/portrait.jpg" */
+  photo:       "assets/img/portrait.jpg",
 
   /* ---------- ٣. اللينكات ---------- */
   socials: [
-    { id: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@farha.amin311" },
-    { id: "youtube",   label: "YouTube",   url: "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA" },
-    { id: "instagram", label: "Instagram", url: "" },
-    { id: "facebook",  label: "Facebook",  url: "" },
-    { id: "linkedin",  label: "LinkedIn",  url: "" },
-    { id: "behance",   label: "Behance",   url: "" },
-    { id: "dribbble",  label: "Dribbble",  url: "" },
-    { id: "github",    label: "GitHub",    url: "" }
+    { id: "instagram", label: { ar: "إنستجرام", en: "Instagram" }, url: "https://www.instagram.com/farha_3112002" },
+    { id: "facebook",  label: { ar: "فيسبوك (الصفحة)", en: "Facebook (page)" }, url: "https://www.facebook.com/share/1Ft8sw4kG7/?mibextid=wwXIfr" },
+    { id: "tiktok",    label: { ar: "تيك توك (شخصي)", en: "TikTok (personal)" }, url: "https://www.tiktok.com/@farha_shaban1" },
+    { id: "youtube",   label: { ar: "يوتيوب (عالم لونا الملون)", en: "YouTube (Luna's Colorful World)" }, url: "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA" },
+    { id: "facebook",  label: { ar: "فيسبوك (شخصي)", en: "Facebook (personal)" }, url: "https://www.facebook.com/share/14xg9KTfXWa/?mibextid=wwXIfr" },
+    { id: "facebook",  label: { ar: "فيسبوك (جرافيك)", en: "Facebook (graphics)" }, url: "https://www.facebook.com/share/1H2GRShzEJ/?mibextid=wwXIfr" },
+    { id: "tiktok",    label: { ar: "تيك توك (محتوى)", en: "TikTok (content)" }, url: "https://www.tiktok.com/@farha.amin311" }
   ],
 
   /* ---------- ٤. نبذة عنك ---------- */
