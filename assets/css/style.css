@@ -268,6 +268,10 @@ html[lang="ar"] .blog-item h3{font-weight:700}
 .ach h3{font-size:1.05rem; font-weight:600}
 html[lang="ar"] .ach h3{font-weight:700}
 .ach p{font-size:.87rem; color:var(--muted); line-height:1.85}
+.ach__text{white-space:pre-line}
+.ach__gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; margin-top:.4rem}
+.ach__gallery img{width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--line); background:var(--paper); cursor:pointer}
+@media(min-width:760px){.ach__gallery{grid-template-columns:repeat(4,1fr)}}
 
 /* --- testimonials ------------------------------------------------------- */
 .testi-grid{display:grid; gap:clamp(1rem,2.4vw,1.6rem); grid-template-columns:1fr}
