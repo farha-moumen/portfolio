@@ -124,6 +124,7 @@ const CONTENT = {
     },
     {
       title:   { ar: "إعلان برجر", en: "Burger offer ad" },
+      image:   "assets/img/writings/burger.jpg",
       brand:   { ar: "Family burger", en: "Family burger" },
       kind:    { ar: "إعلان عرض", en: "Offer ad" },
       excerpt: { ar: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve", en: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve" },
@@ -132,6 +133,7 @@ const CONTENT = {
     },
     {
       title:   { ar: "إعلان كشري", en: "Koshary discount ad" },
+      image:   "assets/img/writings/koshary.jpg",
       brand:   { ar: "أصل الكشري", en: "أصل الكشري" },
       kind:    { ar: "إعلان خصم", en: "Discount ad" },
       excerpt: { ar: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF", en: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF" },
@@ -140,6 +142,8 @@ const CONTENT = {
     },
     {
       title:   { ar: "إعلان ليمون بالنعناع", en: "Lemon and mint ad" },
+      image:   "assets/img/writings/lemon-mint.jpg",
+      fit:     "contain",   /* contain = التصميم يظهر كامل من غير قص */
       brand:   { ar: "", en: "" },
       kind:    { ar: "إعلان عرض", en: "Offer ad" },
       excerpt: { ar: "LEMON WITH MINT\nRefreshing juice\n25% OFF", en: "LEMON WITH MINT\nRefreshing juice\n25% OFF" },
@@ -148,6 +152,8 @@ const CONTENT = {
     },
     {
       title:   { ar: "إعلان آيس كوفي", en: "Iced coffee ad" },
+      image:   "assets/img/writings/iced-coffee.jpg",
+      fit:     "contain",   /* contain = التصميم يظهر كامل من غير قص */
       brand:   { ar: "", en: "" },
       kind:    { ar: "تاجلاين إعلان", en: "Ad tagline" },
       excerpt: { ar: "ICED COFFEE\nEnjoy your day with coffee", en: "ICED COFFEE\nEnjoy your day with coffee" },
