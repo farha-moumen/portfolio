@@ -5,6 +5,7 @@
   var C = (typeof CONTENT !== "undefined") ? CONTENT : {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var BASE = document.documentElement.getAttribute("data-base") || "";
   var pick = function (v) { return v && typeof v === "object" ? (v[LANG] || v.ar || v.en || "") : (v || ""); };
 
   var T = {
@@ -56,7 +57,7 @@
   /* ---------- portrait ---------- */
   var portrait = $("[data-portrait]");
   if (portrait && C.photo) {
-    portrait.innerHTML = '<img src="' + C.photo + '" alt="' + pick(C.name) + '">';
+    portrait.innerHTML = '<img src="' + BASE + C.photo + '" alt="' + pick(C.name) + '">';
   }
 
   /* ---------- socials ---------- */
@@ -122,7 +123,7 @@
   });
   function cardHTML(p) {
     var media = p.image
-      ? '<img src="' + p.image + '" alt="' + p.title + '" loading="lazy">'
+      ? '<img src="' + BASE + p.image + '" alt="' + p.title + '" loading="lazy">'
       : '<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2.5 6 4.5"/><circle cx="9" cy="9" r="1.4"/></svg><b>' + T.photoHint + '</b><small>' + p.cat + '</small></div>';
     return '<article class="card" data-cat="' + p.cat + '" data-index="' + p.i + '">' +
       '<button class="card-media" style="border:0;padding:0;width:100%;cursor:pointer" aria-label="' + T.openProject + ': ' + p.title + '">' + media + '</button>' +
@@ -158,7 +159,7 @@
     $("#modalCat").textContent = p.cat + (p.year ? " · " + p.year : "");
     $("#modalTitle").textContent = p.title;
     $("#modalBody").textContent = p.body || p.summary;
-    $("#modalMedia").innerHTML = p.image ? '<img src="' + p.image + '" alt="' + p.title + '">' : '<span class="ph">' + T.photoHint + '</span>';
+    $("#modalMedia").innerHTML = p.image ? '<img src="' + BASE + p.image + '" alt="' + p.title + '">' : '<span class="ph">' + T.photoHint + '</span>';
     var lnk = $("#modalLink");
     if (p.link) { lnk.href = p.link; lnk.hidden = false; } else { lnk.hidden = true; }
     modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
