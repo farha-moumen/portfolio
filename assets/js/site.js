@@ -16,7 +16,8 @@
       openProject: "افتح المشروع",
       sending: "جاري الإرسال...",
       sent: "وصلت رسالتك. هرد عليك في أقرب وقت.",
-      failed: "الإرسال ماحصلش. ممكن تبعتيلي على الإيميل مباشرة من هنا.",
+      failed: "الإرسال ماحصلش. ممكن تبعتيلي على الإيميل مباشرة:",
+      handing: "بنجهّز رسالتك...",
       required: "الخانة دي مطلوبة",
       badEmail: "اكتبي إيميل صحيح",
       shortMsg: "اكتبي رسالة أطول شوية"
@@ -28,7 +29,8 @@
       openProject: "Open project",
       sending: "Sending...",
       sent: "Your message is in. I will reply soon.",
-      failed: "Sending did not work. You can email me directly here.",
+      failed: "Sending did not work. You can email me directly:",
+      handing: "Sending your message...",
       required: "This field is required",
       badEmail: "Enter a valid email",
       shortMsg: "Please write a little more"
@@ -57,7 +59,12 @@
   /* ---------- portrait ---------- */
   var portrait = $("[data-portrait]");
   if (portrait && C.photo) {
-    portrait.innerHTML = '<img src="' + BASE + C.photo + '" alt="' + pick(C.name) + '">';
+    portrait.innerHTML = '<img src="' + BASE + C.photo + '" alt="' + pick(C.name) + '" width="1000" height="1250" fetchpriority="high" decoding="async">';
+  }
+
+  var aboutFig = document.querySelector("[data-about-figure]");
+  if (aboutFig && C.aboutPhoto) {
+    aboutFig.innerHTML = '<img src="' + BASE + C.aboutPhoto + '" alt="' + (LANG === "ar" ? "من شغل " : "Work of ") + pick(C.name) + '" width="1600" height="900" loading="lazy" decoding="async">';
   }
 
   /* ---------- socials ---------- */
@@ -123,7 +130,7 @@
   });
   function cardHTML(p) {
     var media = p.image
-      ? '<img src="' + BASE + p.image + '" alt="' + p.title + '" loading="lazy">'
+      ? '<img src="' + BASE + p.image + '" alt="' + p.title + '" width="1000" height="750" loading="lazy" decoding="async">'
       : '<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 15l5-4 4 3 3-2.5 6 4.5"/><circle cx="9" cy="9" r="1.4"/></svg><b>' + T.photoHint + '</b><small>' + p.cat + '</small></div>';
     return '<article class="card" data-cat="' + p.cat + '" data-index="' + p.i + '">' +
       '<button class="card-media" style="border:0;padding:0;width:100%;cursor:pointer" aria-label="' + T.openProject + ': ' + p.title + '">' + media + '</button>' +
@@ -186,58 +193,84 @@
   if (form) {
     var status = $("#formStatus");
     var btn = $("#submitBtn");
+    var label = btn ? btn.querySelector("span") : null;
+    var btnText = label ? label.textContent : "";
     function fieldOf(input) { return input.closest(".field"); }
     function err(input, msg) {
       var f = fieldOf(input); if (!f) return;
       f.classList.toggle("has-error", !!msg);
       var e = f.querySelector(".err"); if (e) e.textContent = msg || "";
     }
+    function mailtoFallback(subject, message, name, email) {
+      return "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(message + "\n\n" + name + "\n" + email);
+    }
+    function showError(extra, link) {
+      if (!status) return;
+      status.className = "form-status is-err";
+      status.innerHTML = "";
+      status.appendChild(document.createTextNode(extra + " "));
+      var a = document.createElement("a");
+      a.href = link; a.style.textDecoration = "underline"; a.style.fontWeight = "500";
+      a.textContent = LANG === "ar" ? "ابعتها من بريدك" : "send it from your email";
+      status.appendChild(a);
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var name = form.name, email = form.email, subject = form.subject, message = form.message;
       var ok = true;
-      [name, subject, message].forEach(function (i) { if (!i.value.trim()) { err(i, T.required); ok = false; } else err(i, ""); });
+      [name, subject, message].forEach(function (i) {
+        if (!i.value.trim()) { err(i, T.required); ok = false; } else err(i, "");
+      });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { err(email, T.badEmail); ok = false; } else err(email, "");
       if (message.value.trim().length < 10) { err(message, T.shortMsg); ok = false; }
-      if (!ok) { form.querySelector(".has-error input,.has-error textarea").focus(); return; }
+      if (!ok) { var bad = form.querySelector(".has-error input,.has-error textarea"); if (bad) bad.focus(); return; }
 
+      var link = mailtoFallback(subject.value.trim(), message.value.trim(), name.value.trim(), email.value.trim());
       var key = (C.formKey || "").trim();
-      var fallback = "mailto:" + (C.email || "") + "?subject=" + encodeURIComponent(subject.value) +
-        "&body=" + encodeURIComponent(message.value + "\n\n" + name.value + "\n" + email.value);
 
-      if (!key || key === "WEB3FORMS_KEY_HERE") {
-        status.className = "form-status is-err";
-        status.innerHTML = T.failed.replace("هنا", '<a href="' + fallback + '"><b>' + (LANG === "ar" ? "اضغطي هنا" : "click here") + '</b></a>');
-        if (LANG === "en") status.innerHTML = T.failed + ' <a href="' + fallback + '"><b>click here</b></a>';
-        window.location.href = fallback;
+      if (key && key !== "WEB3FORMS_KEY_HERE") {
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = T.sending;
+        if (status) { status.className = "form-status"; status.textContent = ""; }
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key, name: name.value.trim(), email: email.value.trim(),
+            subject: subject.value.trim(), message: message.value.trim(),
+            from_name: (LANG === "ar" ? "موقع " : "Portfolio of ") + (pick(C.name) || "")
+          })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data && (data.success === true || data.success === "true")) {
+            if (status) { status.className = "form-status is-ok"; status.textContent = T.sent; }
+            form.reset();
+          } else {
+            showError(T.failed, link);
+          }
+        }).catch(function () {
+          showError(T.failed, link);
+        }).then(function () {
+          if (btn) btn.disabled = false;
+          if (label) label.textContent = btnText;
+        });
         return;
       }
-      btn.disabled = true;
-      var label = btn.querySelector("span"); var old = label.textContent; label.textContent = T.sending;
-      status.className = "form-status"; status.textContent = "";
 
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: key, name: name.value.trim(), email: email.value.trim(),
-          subject: subject.value.trim(), message: message.value.trim(),
-          from_name: (LANG === "ar" ? "موقع " : "Portfolio of ") + (pick(C.name) || "")
-        })
-      }).then(function (r) { return r.json(); }).then(function (data) {
-        if (data && data.success) {
-          status.className = "form-status is-ok"; status.textContent = T.sent;
-          form.reset();
-        } else { throw new Error("fail"); }
-      }).catch(function () {
-        status.className = "form-status is-err";
-        status.innerHTML = T.failed + ' <a href="' + fallback + '"><b>' + (LANG === "ar" ? "اضغطي هنا" : "click here") + "</b></a>";
-      }).then(function () {
-        btn.disabled = false; label.textContent = old;
-      });
+      /* no key configured: hand the real submission to FormSubmit, so the
+         visitor only sees the thank-you page when the message was accepted */
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = T.sending;
+      if (status) { status.className = "form-status"; status.textContent = T.handing; }
+      var honey = form.querySelector('[name="_honey"]');
+      if (honey) honey.value = "";
+      window.setTimeout(function () { HTMLFormElement.prototype.submit.call(form); }, 120);
     });
     $$("input,textarea", form).forEach(function (i) {
-      i.addEventListener("input", function () { if (fieldOf(i) && fieldOf(i).classList.contains("has-error")) err(i, ""); });
+      i.addEventListener("input", function () {
+        var f = fieldOf(i);
+        if (f && f.classList.contains("has-error")) err(i, "");
+      });
     });
   }
 

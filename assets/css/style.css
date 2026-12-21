@@ -58,7 +58,7 @@ body::before{
 
 /* --- shared ------------------------------------------------------------ */
 .wrap{width:min(100% - 2.6rem,var(--wrap)); margin-inline:auto; position:relative; z-index:2}
-.section{position:relative; padding-block:clamp(4.5rem,10vw,9rem); z-index:2}
+.section{position:relative; padding-block:clamp(4.5rem,9vw,8rem); z-index:2; scroll-margin-top:calc(var(--nav-h) + 16px)}
 .eyebrow{
   display:inline-flex; align-items:center; gap:.6rem; font-size:.74rem; font-weight:500;
   letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
@@ -142,13 +142,13 @@ body.menu-open .mobile-menu a{opacity:1; transform:none}
 /* --- hero -------------------------------------------------------------- */
 .hero{position:relative; padding-top:calc(var(--nav-h) + clamp(2rem,6vw,4.5rem)); padding-bottom:clamp(3rem,7vw,6rem); overflow:hidden; z-index:2}
 .hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(2rem,5vw,4.5rem); align-items:center}
-.hero-name{font-family:var(--font-display); font-weight:400; font-size:clamp(2.7rem,7.6vw,5.6rem); line-height:.98; letter-spacing:-.045em; margin-block:.5rem 0}
+.hero-name{font-family:var(--font-display); font-weight:400; font-size:clamp(2.7rem,7.9vw,5.9rem); line-height:.98; letter-spacing:-.045em; margin-block:.5rem 0}
 html[lang="ar"] .hero-name{font-weight:800; letter-spacing:0; line-height:1.14; font-size:clamp(2.5rem,7vw,5.1rem)}
 .hero-name .thin{display:block; font-style:italic; font-weight:300; color:var(--bronze); font-size:.42em; letter-spacing:0; margin-top:.35rem}
 html[lang="ar"] .hero-name .thin{font-style:normal; font-weight:300; letter-spacing:.04em}
 .hero-role{display:flex; align-items:center; gap:.7rem; margin-top:1.5rem; font-size:.95rem; font-weight:500; letter-spacing:.02em}
 .hero-role .bar{width:38px; height:1px; background:var(--line-strong)}
-.hero-intro{margin-top:1.2rem; max-width:46ch; color:var(--muted); line-height:1.9}
+.hero-intro{margin-top:1.3rem; max-width:44ch; color:var(--muted); line-height:1.9}
 .hero-cta{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2.2rem}
 .hero-socials{display:flex; align-items:center; gap:.6rem; margin-top:2.4rem}
 .hero-socials .lbl{font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-inline-end:.4rem}
@@ -233,17 +233,17 @@ html[lang="ar"] .about-quote{font-weight:500}
 html[lang="ar"] .sig{font-style:normal; font-weight:700}
 
 /* --- services ---------------------------------------------------------- */
-.section--ink{background:var(--ink); color:var(--paper)}
+.section--ink{background:var(--ink); color:var(--paper); background-image:radial-gradient(circle at 88% -18%, rgba(199,155,104,.18), transparent 55%)}
 .section--ink .eyebrow,.section--ink .muted{color:rgba(250,246,239,.6)}
 .section--ink .sec-num{color:var(--bronze-2)}
 .services-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem; margin-bottom:clamp(2rem,4vw,3.4rem)}
 .services-head .h2{max-width:22ch}
 .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(250,246,239,.14); border:1px solid rgba(250,246,239,.14); border-radius:var(--r-m); overflow:hidden}
 .svc{
-  position:relative; background:var(--ink); padding:clamp(1.4rem,2.4vw,2.1rem); min-height:250px;
+  position:relative; background:transparent; padding:clamp(1.4rem,2.4vw,2.1rem); min-height:238px;
   display:flex; flex-direction:column; gap:.85rem; transition:background .5s var(--ease);
 }
-.svc:hover{background:#1D1815}
+.svc:hover{background:rgba(250,246,239,.03)}
 .svc .top{display:flex; align-items:center; justify-content:space-between; gap:1rem}
 .svc .idx{font-family:var(--font-display); font-size:.78rem; color:rgba(250,246,239,.45); letter-spacing:.1em}
 .svc .ic{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(250,246,239,.22); color:var(--bronze-2); transition:transform .5s var(--ease-out), border-color .4s}
@@ -265,7 +265,7 @@ html[lang="ar"] .svc h3{font-weight:700; font-size:1.12rem}
 }
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
-.work-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(.9rem,1.6vw,1.4rem)}
+.work-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(1rem,2vw,1.7rem)}
 .card{
   position:relative; border-radius:var(--r-m); overflow:hidden; background:var(--paper-2);
   border:1px solid var(--line); transition:transform .6s var(--ease-out), box-shadow .6s var(--ease-out), opacity .4s;
@@ -284,7 +284,7 @@ html[lang="ar"] .svc h3{font-weight:700; font-size:1.12rem}
 html[lang="ar"] .card-body .cat{letter-spacing:.02em; font-size:.78rem; text-transform:none}
 .card-body h3{font-family:var(--font-display); font-size:1.08rem; font-weight:400}
 html[lang="ar"] .card-body h3{font-weight:700}
-.card-body p{font-size:.84rem; color:var(--muted); margin-top:.35rem; line-height:1.7; max-width:34ch}
+.card-body p{font-size:.85rem; color:var(--muted); margin-top:.35rem; line-height:1.75; max-width:38ch}
 .card-open{width:40px; height:40px; border-radius:50%; border:1px solid var(--line-strong); display:grid; place-items:center; flex:none; transition:background .4s, color .4s, transform .5s var(--ease-out)}
 .card:hover .card-open{background:var(--ink); color:var(--paper); transform:rotate(-45deg)}
 .card-open svg{width:15px; height:15px}

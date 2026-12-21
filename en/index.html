@@ -18,6 +18,10 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://farha-moumen.github.io/portfolio/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Farha Moumen | Content Writer &amp; Creative Trainer">
+<meta name="twitter:image" content="https://farha-moumen.github.io/portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +244,12 @@
             </a>
           </div>
         </div>
-        <form class="form" id="contactForm" novalidate>
+        <form class="form" id="contactForm" action="https://formsubmit.co/Farhamoumen311@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_next" value="https://farha-moumen.github.io/portfolio/en/thanks.html">
+          <input type="hidden" name="_subject" value="New message from Farha Moumen's site">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
             <div class="field">
               <label for="f-name">Name</label>
@@ -266,7 +275,7 @@
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-foot">
             <button class="btn" type="submit" id="submitBtn"><span>Send message</span></button>
-            <span class="form-note">Your message lands straight in my inbox, and a reply comes back as soon as I can.</span>
+            <span class="form-note">Your message lands straight in my inbox, and a reply comes back as soon as I can. If anything goes wrong, <a href="mailto:Farhamoumen311@gmail.com" style="text-decoration:underline">email me directly</a>.</span>
           </div>
           <div class="form-status" id="formStatus" role="status"></div>
         </form>

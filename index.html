@@ -18,6 +18,10 @@
 <meta property="og:locale" content="ar_EG">
 <meta property="og:image" content="https://farha-moumen.github.io/portfolio/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فرحة مؤمن | كاتبة محتوى ومدربة إبداعية">
+<meta name="twitter:image" content="https://farha-moumen.github.io/portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,7 +244,12 @@
             </a>
           </div>
         </div>
-        <form class="form" id="contactForm" novalidate>
+        <form class="form" id="contactForm" action="https://formsubmit.co/Farhamoumen311@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_next" value="https://farha-moumen.github.io/portfolio/thanks.html">
+          <input type="hidden" name="_subject" value="رسالة جديدة من موقع فرحة مؤمن">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
             <div class="field">
               <label for="f-name">الاسم</label>
@@ -266,7 +275,7 @@
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-foot">
             <button class="btn" type="submit" id="submitBtn"><span>ابعت الرسالة</span></button>
-            <span class="form-note">الرسالة بتوصل على إيميلي مباشرة، وبترجعلك رد في أقرب وقت.</span>
+            <span class="form-note">الرسالة بتوصل على إيميلي مباشرة، وبترجعلك رد في أقرب وقت. لو حصلت مشكلة، <a href="mailto:Farhamoumen311@gmail.com" style="text-decoration:underline">ابعتها من بريدك</a>.</span>
           </div>
           <div class="form-status" id="formStatus" role="status"></div>
         </form>
