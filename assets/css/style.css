@@ -224,7 +224,7 @@ html[lang="ar"] .about-quote{font-weight:500}
 .strengths li{background:var(--paper); padding:1.15rem 1.2rem; display:flex; gap:.8rem; align-items:flex-start; font-size:.9rem; line-height:1.6; transition:background .4s}
 .strengths li:hover{background:var(--paper-2)}
 .strengths .n{font-family:var(--font-display); font-size:.74rem; color:var(--bronze); padding-top:.25rem}
-.about-figure{margin-top:2.6rem; position:relative; border-radius:var(--r-l); overflow:hidden; aspect-ratio:16/9; background:linear-gradient(150deg,var(--beige),var(--paper-2)); display:grid; place-items:center; border:1px solid var(--line)}
+.about-figure{margin-top:2.6rem; position:relative; border-radius:var(--r-l); overflow:hidden; aspect-ratio:4/3; background:linear-gradient(150deg,var(--beige),var(--paper-2)); display:grid; place-items:center; border:1px solid var(--line)}
 .about-figure .ph{text-align:center; display:grid; gap:.45rem; padding:1.5rem}
 .about-figure .ph b{font-size:.88rem; font-weight:500}
 .about-figure .ph small{font-size:.74rem; color:var(--muted)}

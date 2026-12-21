@@ -11,13 +11,13 @@ const CONTENT = {
   nameLatin:   { ar: "Farha Moumen",           en: "فرحة مؤمن" },
   role:        { ar: "كاتبة محتوى ومدربة إبداعية", en: "Content Writer & Creative Trainer" },
   email:       "Farhamoumen311@gmail.com",
-  whatsapp:    "",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات، مثال: 201225158657 — لو فاضي الزر مش هيظهر */
+  whatsapp:    "201005085989",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات، مثال: 201225158657 — لو فاضي الزر مش هيظهر */
 
   /* ---------- ٢. الصور (٣ خانات) ---------- */
   /* (أ) صورة الهيرو: ارفعي الصورة في assets/img باسم portrait.jpg واكتبي مسارها هنا */
   photo:       "assets/img/portrait.jpg",
   /* (ب) صورة قسم «عني»: اختيارية. ارفعيها في assets/img باسم about.jpg واكتبي "assets/img/about.jpg" */
-  aboutPhoto:  "",
+  aboutPhoto:  "assets/img/about.jpg",
   /* (ج) صور المشاريع: تحت في projects، كل مشروع له خانة image */
 
   /* ---------- ٣. اللينكات ---------- */
