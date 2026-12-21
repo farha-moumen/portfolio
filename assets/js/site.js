@@ -215,6 +215,7 @@
       '<div class="write__body"><div class="write__meta">' +
         (pick(w.kind) ? '<span class="write__kind">' + esc(pick(w.kind)) + '</span>' : "") +
         (pick(w.brand) ? '<span>' + esc(pick(w.brand)) + '</span>' : "") +
+        (pick(w.date) ? '<span>' + esc(pick(w.date)) + '</span>' : "") +
       '</div>' +
       '<h3>' + esc(pick(w.title)) + '</h3>' +
       '<p class="write__text">' + esc(text) + '</p>' +
