@@ -168,6 +168,25 @@ const CONTENT = {
     */
   ],
 
+  /* ---------- ٧-ب. إنجازاتي ---------- */
+  /* تدريبات قدمتها، شهادات، وجهات اشتغلت معاها. كل سطر = بلوك.
+     org: الجهة | title: اسم التدريب أو الشهادة | year: السنة | note: سطر تفاصيل (سيبه "" لو مش عايزه)
+     القسم مخفي تلقائيًا لو القائمة فاضية. */
+  achievements: [
+    {
+      org:   { ar: "أكاديمية تفكيري", en: "Tafteery Academy" },
+      title: { ar: "محاضرة «كتابة المحتوى»", en: "Content writing lecture" },
+      year:  { ar: "٢٠٢٢", en: "2022" },
+      note:  { ar: "محاضرة عن كتابة المحتوى ومحاورها: العنوان، المقدمة، الجسم، الخاتمة، والطلب.", en: "A lecture on content writing and its five pillars: headline, intro, body, closing and the call to action." }
+    },
+    {
+      org:   { ar: "مركز شباب مصر بسوهاج", en: "Egypt Youth Centre, Sohag" },
+      title: { ar: "شهادة تقدير — يوم معلومة", en: "Certificate of appreciation — Information Day" },
+      year:  { ar: "٢٠٢١", en: "2021" },
+      note:  { ar: "شهادة تقدير للارتقاء بالصفحة الإعلامية للفريق خلال يوم معلومة، بتاريخ ١٢ مايو ٢٠٢١.", en: "A certificate of appreciation for work on the team's media page during Information Day, dated 12 May 2021." }
+    }
+  ],
+
   /* ---------- ٨. الفورم ---------- */
   /* مفتاح Web3Forms — الرسايل بتوصل على إيميلك من غير أي سيرفر */
   formKey: "b5b3aaf9-2933-41ec-8624-60ea41e0b38b",

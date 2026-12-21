@@ -232,6 +232,27 @@
     }
   }
 
+  /* ---------- achievements ---------- */
+  var aGrid = document.getElementById("achievementGrid");
+  var aSection = document.getElementById("achievements");
+  var achs = (C.achievements || []).filter(function (a) { return a && pick(a.title); });
+  if (aGrid && aSection) {
+    if (!achs.length) {
+      aSection.hidden = true;
+    } else {
+      aSection.hidden = false;
+      aGrid.innerHTML = achs.map(function (a) {
+        return '<article class="ach" data-reveal>' +
+          (a.year ? '<span class="ach-year">' + pick(a.year) + '</span>' : '') +
+          '<span class="ach-org">' + (a.org ? pick(a.org) : "") + '</span>' +
+          '<h3>' + pick(a.title) + '</h3>' +
+          (a.note ? '<p>' + pick(a.note) + '</p>' : '') +
+          '</article>';
+      }).join("");
+      observeReveals();
+    }
+  }
+
   /* ---------- modal ---------- */
   var modal = $("#projectModal");
   function openModal(i) {

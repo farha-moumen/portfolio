@@ -374,6 +374,20 @@ html[lang="ar"] .testi .avatar{font-family:var(--font-display)}
 .testi figcaption small{display:block; font-size:.78rem; color:var(--muted); margin-top:.15rem}
 @media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
 
+
+/* --- achievements ------------------------------------------------------ */
+.ach-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(1rem,2vw,1.6rem)}
+.ach{
+  display:flex; flex-direction:column; gap:.5rem; padding:clamp(1.3rem,2.4vw,1.9rem);
+  border:1px solid var(--line); border-radius:var(--r-m); background:var(--paper-2);
+}
+.ach .ach-year{font-size:.78rem; color:var(--bronze); letter-spacing:.08em}
+.ach .ach-org{font-size:.82rem; color:var(--muted)}
+.ach h3{font-family:var(--font-display); font-size:clamp(1.05rem,1.8vw,1.3rem); font-weight:400; line-height:1.4}
+html[lang="ar"] .ach h3{font-weight:700}
+.ach p{font-size:.9rem; line-height:1.9; color:var(--ink-2); max-width:46ch}
+@media(max-width:900px){.ach-grid{grid-template-columns:1fr}}
+
 /* --- contact ----------------------------------------------------------- */
 .contact-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(2rem,5vw,4.5rem); align-items:start}
 .contact-copy .h2{margin-top:1.1rem; max-width:16ch}
