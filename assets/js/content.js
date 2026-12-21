@@ -51,57 +51,99 @@ const CONTENT = {
      الصورة تتحط في assets/img/projects/ وبعدين تكتبي مسارها في image. */
   projects: [
     {
-      title:   { ar: "تصميم سوشيال ميديا", en: "Social media design" },
-      category:{ ar: "سوشيال ميديا",       en: "Social media" },
-      year:    "2024",
-      image:   "assets/img/projects/project-1.jpg",
-      summary: { ar: "إعلان ليمون بالنعناع: ألوان صيف وإضاءة تفتح النفس.", en: "A lemon and mint drink ad: summer colour and light that freshens the frame." },
-      body:    { ar: "إعلان لمشروب. الشغل كله كان على الصورة: إضاءة تفتح النفس، وخلفية صيف، وتفاصيل صغيرة بتفرق في إعلان بيتشاف على الموبايل.", en: "An ad for a drink. The work was all in the image: fresh light, a summer background, and the small details that matter in an ad seen on a phone." },
-      link:    "https://www.behance.net/gallery/234923909/Social-media-design"
+      title:   { ar: "إعلان كشري", en: "Koshary discount ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/koshary.jpg",
+      summary: { ar: "إعلان خصم ٣٠٪ — تصميم وكوبي", en: "A 30% limited-time discount ad in green and gold." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234924681/Social-media-advertisement"
     },
     {
-      title:   { ar: "إعلان قهوة", en: "Coffee ad" },
-      category:{ ar: "سوشيال ميديا",       en: "Social media" },
-      year:    "2024",
-      image:   "assets/img/projects/project-2.jpg",
-      summary: { ar: "إعلان قهوة دافي: خلفية كرافت ورسم يدوي وحبوب بن قدام.", en: "A warm coffee ad: kraft background, hand-drawn lines and beans up front." },
-      body:    { ar: "إعلان لحساب قهوة. عايزة الصورة تحس فيها بريحة البن، فخليت الخلفية كرافت والرسم خفيف، والمنتج هو بطل الصورة.", en: "An ad for a coffee account. I wanted the image to smell of coffee, so the background is kraft, the drawing is light, and the product is the hero." },
+      title:   { ar: "إعلان برجر", en: "Burger offer ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/burger.jpg",
+      summary: { ar: "إعلان عرض برجر — تصميم وكوبي", en: "A \"NEW OFFER\" ad: up to 30% off for the first 20 orders, free delivery." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234924641/Social-media-advertisement"
+    },
+    {
+      title:   { ar: "إعلان آيس كوفي", en: "Iced coffee ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/iced-coffee.jpg",
+      summary: { ar: "بوستر آيس كوفي — تصميم", en: "An iced coffee poster with big type over a kraft background full of coffee sketches." },
+      body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234924069/Coffee-ad"
     },
     {
-      title:   { ar: "تصميم سوشيال", en: "Social design" },
-      category:{ ar: "سوشيال ميديا",       en: "Social media" },
-      year:    "2024",
-      image:   "assets/img/projects/project-3.jpg",
-      summary: { ar: "إعلان كيك بسيط: أحمر وأبيض، ومن غير زحمة.", en: "A simple cake ad: red and white, and nothing crowding it." },
-      body:    { ar: "إعلان لحلويات. كل حاجة في نص الصورة: لون واحد قوي، والكيكة في النص، وكلام قليل بيقول كل حاجة.", en: "An ad for a dessert product. Everything sits in the middle: one strong colour, the cake in the centre, and very little copy saying it all." },
+      title:   { ar: "إعلان ليمون بالنعناع", en: "Lemon and mint ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/lemon-mint.jpg",
+      summary: { ar: "إعلان مشروب صيفي — تصميم وكوبي", en: "A summer drink ad: sea and sun colours, 25% off." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234923909/Social-media-design"
+    },
+    {
+      title:   { ar: "إعلان آيس كريم", en: "Ice cream ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/ice-cream.jpg",
+      summary: { ar: "إعلان آيس كريم — تصميم", en: "An ice cream ad with playful colours and a big product shot." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234923851/Social-media-design"
+    },
+    {
+      title:   { ar: "إعلان Purely Fresh", en: "Purely Fresh ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/purely-fresh.jpg",
+      summary: { ar: "بوستر مشروب فواكه — تصميم", en: "A fruit drink poster on a red background with gold line work." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234923959/Social-design"
+    },
+    {
+      title:   { ar: "إعلان كيك", en: "Cake ad" },
+      category:{ ar: "إعلانات طعام ومطاعم", en: "Food & restaurant ads" },
+      image:   "assets/img/projects/cake.jpg",
+      summary: { ar: "بوستر كيك — تصميم", en: "A cake poster on red with oversized type." },
+      body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234924015/Social-design"
     },
     {
-      title:   { ar: "لوجو وتصميم كلية التجارة", en: "Logo and design for the Faculty of Commerce" },
-      category:{ ar: "هوية بصرية",         en: "Brand identity" },
-      year:    "2023",
-      image:   "assets/img/projects/project-4.jpg",
-      summary: { ar: "شعار كلية التجارة: دايرة بخط عربي وإنجليزي ورموز بتقول التخصص.", en: "A logo for the Faculty of Commerce: a circle with Arabic and English type and symbols for the field." },
-      body:    { ar: "شغل هوية لكلية التجارة من الفكرة للتنفيذ. الشعار دايرة عشان ينفع في الاستخدامات الرسمية، وجواه عناصر بسيطة بتحكي التخصص بالعربي والإنجليزي.", en: "Identity work for the Faculty of Commerce, from idea to execution. The mark is a circle so it holds up in official use, with simple elements telling the field in Arabic and English." },
+      title:   { ar: "لوجو كلية التجارة", en: "Faculty of Commerce logo" },
+      category:{ ar: "هوية ولوجو", en: "Identity & logo" },
+      image:   "assets/img/projects/faculty-logo.jpg",
+      summary: { ar: "لوجو كلية التجارة — تصميم", en: "The faculty logo: a black and gold circle with book and pen marks." },
+      body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234924565/Logo-and-design-for-the-Faculty-of-Commerce"
     },
     {
-      title:   { ar: "غلاف نوت", en: "Notebook cover" },
-      category:{ ar: "تصميم طباعي",        en: "Print design" },
-      year:    "2024",
-      image:   "assets/img/projects/project-5.jpg",
-      summary: { ar: "غلاف دفتر ٢٠٢٥، بموك أب ورقي هادي.", en: "A 2025 planner cover in a calm paper mockup." },
-      body:    { ar: "غلاف دفتر سنوي، من اختيار الشكل والخطوط لحد الموك أب اللي بيوري الشكل النهائي.", en: "A yearly notebook cover, from the shape and type through to the mockup that shows the finished thing." },
+      title:   { ar: "لوجو بخط عربي", en: "Arabic script logo" },
+      category:{ ar: "هوية ولوجو", en: "Identity & logo" },
+      image:   "assets/img/projects/logo.jpg",
+      summary: { ar: "لوجو بخط عربي — تصميم", en: "A freehand Arabic script logo, black on white." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234924613/Logo"
+    },
+    {
+      title:   { ar: "كوفر كتاب", en: "Book cover" },
+      category:{ ar: "كوفرات ومطبوعات", en: "Covers & print" },
+      image:   "assets/img/projects/book-cover.jpg",
+      summary: { ar: "كوفر كتاب — تصميم", en: "A book cover with a simple layout, one image and Arabic type." },
+      body:    { ar: "", en: "" },
+      link:    "https://www.behance.net/gallery/234923785/book-cover"
+    },
+    {
+      title:   { ar: "غلاف بلانر ٢٠٢٥", en: "Planner 2025 cover" },
+      category:{ ar: "كوفرات ومطبوعات", en: "Covers & print" },
+      image:   "assets/img/projects/planner.jpg",
+      summary: { ar: "غلاف بلانر ٢٠٢٥ — تصميم", en: "A 2025 planner cover with her photo on the front." },
+      body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234924129/_"
     },
     {
       title:   { ar: "تصميم كارت", en: "Card design" },
-      category:{ ar: "تصميم طباعي",        en: "Print design" },
-      year:    "2024",
-      image:   "assets/img/projects/project-6.jpg",
-      summary: { ar: "كارت شخصي بسيط، ومقروء على مقاس صغير.", en: "A simple personal card that stays readable at a small size." },
-      body:    { ar: "كارت شخصي. عايزاه يبان محترف من أول نظرة، ويبقى مقروء على مقاس صغير.", en: "A personal card. I wanted it to look professional at first glance and stay readable small." },
+      category:{ ar: "كوفرات ومطبوعات", en: "Covers & print" },
+      image:   "assets/img/projects/card.jpg",
+      summary: { ar: "كارت بيزنس — تصميم", en: "A business card in a dark design with a photo and type." },
+      body:    { ar: "", en: "" },
       link:    "https://www.behance.net/gallery/234923641/Card-design"
     }
   ],
