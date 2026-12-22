@@ -437,7 +437,7 @@ const CONTENT = {
       title:   { ar: "عايز تكون جزء من رحله كتابة المحتوي؟", en: "عايز تكون جزء من رحله كتابة المحتوي؟" },
       kind:    { ar: "كوبي إعلان — كورس", en: "Course ad copy" },
       date:    { ar: "١٥ يناير ٢٠٢٥", en: "15 Jan 2025" },
-      image:   "assets/img/archive/post45_1.jpg",
+      image:   "",
       excerpt: { ar: "عايز تكون جزء من رحله كتابة المحتوي؟", en: "عايز تكون جزء من رحله كتابة المحتوي؟" },
       text:    { ar: "عايز تكون جزء من رحله كتابة المحتوي؟\n.\n.\n.\nفي الفيديو ده شرحت كل التفاصيل\n:\nمين اللي ينفع ينضم؟\nومين ممكن الجروب مش يكون مناسب ليه؟\nلو عندك أي سؤال أو محتاج/ة توضيح، تواصل معايا مباشرة على الواتساب:\n[...]\nانضم وابدأ رحلتك\n#farha_moumen_shaban\n#ContentStory\n#ContentCreation\n#StoryOfContent\n#CreativeContent\n#ContentJourney\n#حكاية_محتوى\n#كتابة_المحتوى\n#رحلة_المحتوى\n#محتوى_مميز\n#محتوى_إبداعي See less", en: "عايز تكون جزء من رحله كتابة المحتوي؟\n.\n.\n.\nفي الفيديو ده شرحت كل التفاصيل\n:\nمين اللي ينفع ينضم؟\nومين ممكن الجروب مش يكون مناسب ليه؟\nلو عندك أي سؤال أو محتاج/ة توضيح، تواصل معايا مباشرة على الواتساب:\n[...]\nانضم وابدأ رحلتك\n#farha_moumen_shaban\n#ContentStory\n#ContentCreation\n#StoryOfContent\n#CreativeContent\n#ContentJourney\n#حكاية_محتوى\n#كتابة_المحتوى\n#رحلة_المحتوى\n#محتوى_مميز\n#محتوى_إبداعي See less" },
       url:     ""
