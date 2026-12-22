@@ -209,6 +209,10 @@
   var writings = (C.writings || []).filter(function (w) { return w && (pick(w.title) || pick(w.text)); });
   function writeCard(w, idx) {
     var text = pick(w.text) || pick(w.excerpt) || "";
+    var head = pick(w.title) || "";
+    if (head && text.indexOf(head) === 0) {
+      text = text.slice(head.length).replace(/^[\s"“”'«».،:·\-]+/, "");
+    }
     var hasImg = !!w.image;
     return '<article class="write' + (hasImg ? " write--hasimg" : "") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
       (hasImg ? '<div class="write__media"><img src="' + esc(w.image) + '" alt="' + esc(pick(w.title)) + '"></div>' : "") +
