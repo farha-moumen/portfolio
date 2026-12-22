@@ -7,8 +7,8 @@
 const CONTENT = {
 
   /* ---------- ١. بياناتك الأساسية ---------- */
-  name:        { ar: "فرحة مؤمن",              en: "Farha Amin" },
-  nameLatin:   { ar: "Farha Amin",             en: "فرحة مؤمن" },
+  name:        { ar: "فرحة أمين",              en: "Farha Amin" },
+  nameLatin:   { ar: "Farha Amin",             en: "فرحة أمين" },
   role:        { ar: "كاتبة إعلانات ومحتوى، ومدربة", en: "Ad & Content Writer · Trainer" },
   email:       "Farhamoumen311@gmail.com",
   whatsapp:    "201005085989",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات، مثال: 201225158657 — لو فاضي الزر مش هيظهر */
@@ -34,7 +34,30 @@ const CONTENT = {
     { id: "globe",     label: { ar: "موقع عالم لونا الملون", en: "Luna's Colorful World site" }, url: "https://farha-moumen.github.io/" }
   ],
 
-  /* ---------- ٣-ب. الحسابات: كارت لكل حساب ---------- */
+  /* ---------- ٣-ج. مشاريع إبداعية ---------- */
+  creative: [
+    {
+      title: { ar: "عالم لونا الملون", en: "Luna's Colorful World" },
+      kind:  { ar: "قناة يوتيوب + موقع", en: "YouTube channel + site" },
+      line:  { ar: "حواديت قبل النوم مع لونا وأصحابها، بالعامية المصرية، للأطفال من سنتين لست سنين.", en: "Bedtime stories with Luna and her friends in Egyptian Arabic, for children from two to six." },
+      image: "assets/img/creative/luna.jpg",
+      links: [
+        { label: { ar: "القناة على يوتيوب", en: "YouTube channel" }, url: "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA" },
+        { label: { ar: "الموقع", en: "Website" }, url: "https://farha-moumen.github.io/" }
+      ]
+    },
+    {
+      title: { ar: "عالم فرحه | Life With Farah", en: "Life With Farah" },
+      kind:  { ar: "قناة يوتيوب", en: "YouTube channel" },
+      line:  { ar: "قناة شخصية — يومياتي ورحلتي في تطوير نفسي.", en: "A personal channel: my days and my journey of self-development." },
+      image: "assets/img/creative/life-with-farah.jpg",
+      links: [
+        { label: { ar: "القناة على يوتيوب", en: "YouTube channel" }, url: "https://youtube.com/channel/UCGLjqN-OT4Kmag4qZaR9ekg" }
+      ]
+    }
+  ],
+
+  /* ---------- ٤. الحسابات: كارت لكل حساب ---------- */
   accounts: [
     {
       id: "facebook",

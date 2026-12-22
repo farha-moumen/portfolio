@@ -353,6 +353,25 @@
     watchReveal(accGrid);
   }
 
+  /* ---------- creative projects ---------- */
+  var crGrid = $("#crGrid");
+  if (crGrid) {
+    var crs = C.creative || [];
+    crGrid.innerHTML = crs.map(function (c) {
+      return '<article class="cr" data-reveal>' +
+        (c.image ? '<div class="cr__media"><img src="' + esc(c.image) + '" alt="' + esc(pick(c.title)) + '" loading="lazy"></div>' : "") +
+        '<div class="cr__body">' +
+          (pick(c.kind) ? '<span class="cr__kind">' + esc(pick(c.kind)) + '</span>' : "") +
+          '<h3>' + esc(pick(c.title)) + '</h3>' +
+          (pick(c.line) ? '<p>' + esc(pick(c.line)) + '</p>' : "") +
+          (c.links && c.links.length ? '<div class="cr__links">' + c.links.map(function (l) {
+            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(pick(l.label)) + ' <span aria-hidden="true">↗</span></a>';
+          }).join("") + '</div>' : "") +
+        '</div></article>';
+    }).join("");
+    watchReveal(crGrid);
+  }
+
   /* ---------- about + hero copy ---------- */
   var AB = C.about || {};
   function setTxt(sel, val) { var el = $(sel); if (el && val) el.textContent = val; }

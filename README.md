@@ -1,4 +1,4 @@
-# موقع فرحة مؤمن (Farha Amin)
+# موقع فرحة أمين (Farha Amin)
 
 موقع شخصي ثابت (HTML + CSS + JavaScript بس)، مستضاف مجانًا على GitHub Pages:
 `https://farha-moumen.github.io/portfolio/` — والنسخة الإنجليزية: `/en/`
@@ -29,8 +29,8 @@
 في أول `content.js`:
 
 ```js
-name:     { ar: "فرحة مؤمن", en: "Farha Amin" },
-nameLatin:{ ar: "Farha Amin", en: "فرحة مؤمن" },
+name:     { ar: "فرحة أمين", en: "Farha Amin" },
+nameLatin:{ ar: "Farha Amin", en: "فرحة أمين" },
 role:     { ar: "كاتبة إعلانات ومحتوى، ومدربة", en: "Ad & Content Writer · Trainer" },
 email:    "Farhamoumen311@gmail.com",
 whatsapp: "201005085989",
