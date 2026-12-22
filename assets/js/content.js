@@ -73,7 +73,6 @@ const CONTENT = {
       platform: { ar: "تيك توك", en: "TikTok" },
       name: { ar: "farha_shaban1", en: "farha_shaban1" },
       handle: "",
-      line: { ar: "", en: "" },
       url: "https://www.tiktok.com/@farha_shaban1"
     },
     {
@@ -89,7 +88,6 @@ const CONTENT = {
       platform: { ar: "إنستجرام", en: "Instagram" },
       name: { ar: "فرحة أمين", en: "Farha Amin" },
       handle: "farha_3112002",
-      line: { ar: "", en: "" },
       url: "https://www.instagram.com/farha_3112002"
     },
     {
@@ -1010,6 +1008,15 @@ const CONTENT = {
       year:  { ar: "٢٠٢٥", en: "2025" },
       note:  { ar: "١٦ يوم متواصلين من الكتابة والتعلم والإبداع، بتاسكات يومية على كتابة المحتوى.", en: "Sixteen straight days of writing, learning and making, with daily content-writing tasks." },
       images: ["assets/img/archive/post34_1.jpg"]
+    },
+    {
+      org:   { ar: "مجلة 30.30 .eg", en: "30.30 .eg Magazine" },
+      title: { ar: "Farha Moumen Shaban: A Farha of introverted transformation to the positive effect", en: "Farha Moumen Shaban: A Farha of introverted transformation to the positive effect" },
+      kind:  { ar: "مقال في مجلة", en: "Magazine article" },
+      year:  { ar: "٢١ مارس ٢٠٢٥", en: "21 March 2025" },
+      note:  { ar: "Today, the Farha Moumen Shaaban is experiencing an inspiring success story, as she was able to reach part of her dreams and is still seeking to achieve more…", en: "Today, the Farha Moumen Shaaban is experiencing an inspiring success story, as she was able to reach part of her dreams and is still seeking to achieve more…" },
+      images: ["assets/img/achievements/magazine-3030.jpg"],
+      url:   "https://www.facebook.com/story.php?story_fbid=640059658668195&id=100079924998056"
     }
   ],
 

@@ -289,7 +289,8 @@
       '<h3>' + esc(pick(a.title)) + '</h3>' +
       (pick(a.org) ? '<p style="color:var(--gold)">' + esc(pick(a.org)) + '</p>' : "") +
       (pick(a.note) ? '<p class="ach__text">' + esc(pick(a.note)) + '</p>' : "") +
-      (a.images && a.images.length ? '<div class="ach__gallery">' + a.images.map(function (src) {
+      (pick(a.url) ? '<a class="ach__link" href="' + esc(pick(a.url)) + '" target="_blank" rel="noopener">' + T.readArticle + '</a>' : "") +
+      (a.images && a.images.length ? '<div class="ach__gallery' + (a.images.length === 1 ? ' ach__gallery--single' : '') + '">' + a.images.map(function (src) {
         return '<img src="' + esc(src) + '" alt="' + esc(pick(a.title)) + '">';
       }).join("") + '</div>' : "") +
     '</article>';

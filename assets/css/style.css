@@ -270,8 +270,11 @@ html[lang="ar"] .ach h3{font-weight:700}
 .ach p{font-size:.87rem; color:var(--muted); line-height:1.85}
 .ach__text{white-space:pre-line}
 .ach__gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; margin-top:.4rem}
+.ach__link{align-self:flex-start; font-size:.82rem; color:var(--gold); border-bottom:1px solid var(--line-2); padding-bottom:2px; margin-top:.2rem}
 .ach__gallery img{width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--line); background:var(--paper); cursor:pointer}
 @media(min-width:760px){.ach__gallery{grid-template-columns:repeat(4,1fr)}}
+.ach__gallery.ach__gallery--single{grid-template-columns:1fr}
+.ach__gallery.ach__gallery--single img{width:100%; aspect-ratio:auto; max-height:340px; object-fit:contain; background:var(--paper)}
 
 /* --- testimonials ------------------------------------------------------- */
 .testi-grid{display:grid; gap:clamp(1rem,2.4vw,1.6rem); grid-template-columns:1fr}
@@ -296,7 +299,7 @@ html[lang="ar"] .acc__platform{letter-spacing:0; text-transform:none; font-size:
 .acc__name{font-family:var(--font-display); font-size:1.02rem; font-weight:600}
 .acc__handle{font-size:.78rem; color:var(--muted); word-break:break-word}
 .acc__line{font-size:.86rem; color:var(--ink-2); line-height:1.8}
-.acc__go{margin-top:auto; padding-top:.7rem; font-size:.78rem; color:var(--gold)}
+.acc__go{margin-top:.2rem; padding-top:.55rem; font-size:.78rem; color:var(--gold)}
 
 /* --- contact ------------------------------------------------------------ */
 .contact{background:var(--ink); color:var(--cream)}
