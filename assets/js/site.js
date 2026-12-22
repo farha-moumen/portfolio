@@ -211,7 +211,8 @@
     var text = pick(w.text) || pick(w.excerpt) || "";
     var head = pick(w.title) || "";
     if (head && text.indexOf(head) === 0) {
-      text = text.slice(head.length).replace(/^[\s"“”'«».،:·\-]+/, "");
+      var rest = text.slice(head.length).replace(/^[\s"“”'«».،:·\-]+/, "");
+      if (rest.trim().length > 0) { text = rest; }
     }
     var hasImg = !!w.image;
     return '<article class="write' + (hasImg ? " write--hasimg" : "") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
