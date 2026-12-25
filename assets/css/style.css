@@ -299,6 +299,8 @@ html[lang="ar"] .acc__platform{letter-spacing:0; text-transform:none; font-size:
 .acc__name{font-family:var(--font-display); font-size:1.02rem; font-weight:600}
 .acc__handle{font-size:.78rem; color:var(--muted); word-break:break-word}
 .acc__line{font-size:.86rem; color:var(--ink-2); line-height:1.8}
+.write__more{min-height:44px; display:inline-flex; align-items:center}
+.lang a{min-width:40px; min-height:40px; display:inline-flex; align-items:center; justify-content:center}
 .acc__go{margin-top:.2rem; padding-top:.55rem; font-size:.78rem; color:var(--gold)}
 
 /* --- contact ------------------------------------------------------------ */
@@ -375,7 +377,7 @@ html[lang="ar"] .foot h4{font-family:var(--font-body); letter-spacing:0; text-tr
 @media(min-width:820px){.cr-grid{grid-template-columns:repeat(2,1fr)}}
 .cr{background:var(--white); border:1px solid var(--line); display:flex; flex-direction:column}
 .cr__media{aspect-ratio:16/10; overflow:hidden; background:var(--paper)}
-.cr__media img{width:100%; height:100%; object-fit:cover; display:block}
+.cr__media img{width:100%; height:100%; object-fit:cover; object-position:center 32%; display:block}
 .cr__body{padding:clamp(1.2rem,2.4vw,1.7rem); display:flex; flex-direction:column; gap:.55rem}
 .cr__kind{font-size:.72rem; letter-spacing:.08em; color:var(--gold); text-transform:uppercase}
 html[lang="ar"] .cr__kind{letter-spacing:0; text-transform:none; font-size:.8rem}

@@ -134,7 +134,7 @@
   function projectCard(p) {
     var hasImg = !!p.image;
     var media = hasImg
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '">'
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '" loading="lazy" decoding="async">'
       : '<span class="card__ph"><strong>' + esc(pick(p.title)) + '</strong><small>' + (isAr ? "صورة المشروع هتتحط هنا" : "Project image goes here") + '</small></span>';
     return '<article class="card' + (hasImg ? "" : " card--contain") + '" data-reveal data-i="' + p._i + '">' +
       '<div class="card__media" data-open="' + p._i + '" role="button" tabindex="0" aria-label="' + esc(pick(p.title)) + '">' +
@@ -175,7 +175,7 @@
   var modal = $("#modal");
   function openProject(i) {
     var p = projects[i]; if (!p || !modal) return;
-    var img = p.image ? '<div class="modal__media"><img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '"></div>' : "";
+    var img = p.image ? '<div class="modal__media"><img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '" decoding="async"></div>' : "";
     var body = pick(p.body);
     modal.innerHTML = '<div class="modal__box" role="dialog" aria-modal="true" aria-label="' + esc(pick(p.title)) + '">' +
       '<button class="modal__close" aria-label="close">×</button>' + img +
@@ -216,7 +216,7 @@
     }
     var hasImg = !!w.image;
     return '<article class="write' + (hasImg ? " write--hasimg" : "") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
-      (hasImg ? '<div class="write__media"><img src="' + esc(w.image) + '" alt="' + esc(pick(w.title)) + '"></div>' : "") +
+      (hasImg ? '<div class="write__media"><img src="' + esc(w.image) + '" alt="' + esc(pick(w.title)) + '" loading="lazy" decoding="async"></div>' : "") +
       '<div class="write__body"><div class="write__meta">' +
         (pick(w.kind) ? '<span class="write__kind">' + esc(pick(w.kind)) + '</span>' : "") +
         (pick(w.brand) ? '<span>' + esc(pick(w.brand)) + '</span>' : "") +
@@ -291,7 +291,7 @@
       (pick(a.note) ? '<p class="ach__text">' + esc(pick(a.note)) + '</p>' : "") +
       (pick(a.url) ? '<a class="ach__link" href="' + esc(pick(a.url)) + '" target="_blank" rel="noopener">' + T.readArticle + '</a>' : "") +
       (a.images && a.images.length ? '<div class="ach__gallery' + (a.images.length === 1 ? ' ach__gallery--single' : '') + '">' + a.images.map(function (src) {
-        return '<img src="' + esc(src) + '" alt="' + esc(pick(a.title)) + '">';
+        return '<img src="' + esc(src) + '" alt="' + esc(pick(a.title)) + '" loading="lazy" decoding="async">';
       }).join("") + '</div>' : "") +
     '</article>';
   }
