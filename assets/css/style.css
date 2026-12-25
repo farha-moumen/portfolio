@@ -386,3 +386,6 @@ html[lang="ar"] .cr__kind{letter-spacing:0; text-transform:none; font-size:.8rem
 .cr__links{display:flex; flex-wrap:wrap; gap:.9rem; margin-top:.5rem}
 .cr__links a{font-size:.82rem; color:var(--gold); border-bottom:1px solid var(--line-2); padding-bottom:2px}
 .cr__links a:hover{color:var(--ink)}
+
+/* --- tap comfort for inline links --------------------------------------- */
+.foot a, .cr__links a, .ach__link, .write__more{display:inline-flex; align-items:center; padding-block:.35rem}
