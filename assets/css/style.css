@@ -71,7 +71,7 @@ html[lang="ar"] .sec-note{font-size:1rem}
 /* --- header ------------------------------------------------------------- */
 .hdr{position:sticky; top:0; z-index:60; background:rgba(247,243,237,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
 .hdr__in{display:flex; align-items:center; justify-content:space-between; gap:1.5rem; min-height:76px}
-.brand{display:flex; align-items:center; gap:.7rem}
+.brand{display:flex; align-items:center; gap:.7rem; min-height:44px}
 .brand__mark{
   width:38px; height:38px; display:grid; place-items:center; border-radius:50%;
   background:var(--ink); color:var(--cream); font-family:var(--font-display); font-size:1.05rem; font-weight:600;
@@ -84,9 +84,9 @@ html[lang="ar"] .sec-note{font-size:1rem}
 .nav a:hover::after,.nav a.is-active::after{width:100%}
 .hdr__end{display:flex; align-items:center; gap:.7rem}
 .lang{display:flex; border:1px solid var(--line-2); border-radius:2px; overflow:hidden}
-.lang a{font-family:var(--font-en); font-size:.76rem; letter-spacing:.06em; padding:.32rem .62rem; color:var(--muted)}
+.lang a{font-family:var(--font-en); font-size:.76rem; letter-spacing:.06em; padding:.32rem .62rem; color:var(--muted); display:inline-flex; align-items:center; min-height:44px}
 .lang a[aria-current="true"]{background:var(--ink); color:var(--cream)}
-.burger{width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line-2); border-radius:2px}
+.burger{width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--line-2); border-radius:2px}
 @media(min-width:1040px){.burger{display:none}}
 .burger i{display:block; width:16px; height:1px; background:var(--ink); position:relative}
 .burger i::before,.burger i::after{content:""; position:absolute; inset-inline-start:0; width:16px; height:1px; background:var(--ink)}
@@ -136,7 +136,7 @@ html[lang="en"] .hero__name{font-weight:600}
 .hero__social{display:flex; align-items:center; gap:.55rem; margin-top:2.2rem; flex-wrap:wrap}
 .hero__social span{font-size:.78rem; color:var(--muted); margin-inline-end:.4rem}
 .icon-btn{
-  width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--line-2); border-radius:50%;
+  width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--line-2); border-radius:50%;
   color:var(--ink-2); transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease-out);
 }
 .icon-btn:hover{background:var(--ink); color:var(--cream); border-color:var(--ink); transform:translateY(-2px)}
@@ -199,6 +199,7 @@ html[lang="ar"] .svc h3{font-weight:700}
 .filters{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:clamp(1.4rem,3vw,2.2rem)}
 .chip{
   font-size:.82rem; padding:.45rem .95rem; border:1px solid var(--line-2); border-radius:2px; color:var(--ink-2);
+  display:inline-flex; align-items:center; min-height:44px;
   transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
 }
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--cream)}
@@ -213,6 +214,7 @@ html[lang="ar"] .svc h3{font-weight:700}
 .card__media{position:relative; aspect-ratio:4/5; background:var(--beige); overflow:hidden; cursor:pointer}
 .card__media img{width:100%; height:100%; object-fit:contain; background:var(--paper); transition:transform .8s var(--ease-out)}
 .card--contain .card__media img{object-fit:contain; background:var(--beige)}
+.card--cover .card__media img{object-fit:cover}
 .card:hover .card__media img{transform:scale(1.03)}
 .card__ph{
   position:absolute; inset:0; display:grid; place-content:center; gap:.5rem; text-align:center; padding:1.2rem;
@@ -246,6 +248,13 @@ html[lang="ar"] .write h3{font-weight:700}
 .write__text{font-size:.88rem; color:var(--ink-2); line-height:1.9; white-space:pre-line; max-height:9.4em; overflow:hidden; position:relative}
 .write.is-open .write__text{max-height:none}
 .write__more{margin-top:auto; padding-top:.5rem; font-size:.8rem; color:var(--gold); text-align:start; display:inline-flex; align-items:center; gap:.35rem}
+.write__media--text{display:none}
+@media(min-width:560px){
+  .write__media--text{display:flex; align-items:center; justify-content:center; aspect-ratio:auto; height:100%; min-height:180px; background:linear-gradient(160deg,#F0E5D6 0%,#E4D6C4 100%); box-shadow:inset 0 0 0 1px rgba(180,154,117,.4)}
+  .write__glyph{font-family:Georgia,"Times New Roman",serif; font-size:clamp(3.2rem,5.4vw,4.4rem); line-height:1; color:var(--gold); opacity:.8; text-shadow:0 1px 0 rgba(255,255,255,.5)}
+}
+.write-load{display:flex; justify-content:center; margin-top:clamp(1.5rem,3.2vw,2.4rem)}
+.write-load .btn{min-height:48px; min-width:min(280px,80%)}
 
 /* --- blog --------------------------------------------------------------- */
 .blog-list{display:grid; gap:0; border-top:1px solid var(--line)}
@@ -300,7 +309,7 @@ html[lang="ar"] .acc__platform{letter-spacing:0; text-transform:none; font-size:
 .acc__handle{font-size:.78rem; color:var(--muted); word-break:break-word}
 .acc__line{font-size:.86rem; color:var(--ink-2); line-height:1.8}
 .write__more{min-height:44px; display:inline-flex; align-items:center}
-.lang a{min-width:40px; min-height:40px; display:inline-flex; align-items:center; justify-content:center}
+.lang a{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center}
 .acc__go{margin-top:.2rem; padding-top:.55rem; font-size:.78rem; color:var(--gold)}
 
 /* --- contact ------------------------------------------------------------ */
@@ -388,4 +397,5 @@ html[lang="ar"] .cr__kind{letter-spacing:0; text-transform:none; font-size:.8rem
 .cr__links a:hover{color:var(--ink)}
 
 /* --- tap comfort for inline links --------------------------------------- */
-.foot a, .cr__links a, .ach__link, .write__more{display:inline-flex; align-items:center; padding-block:.35rem}
+.foot a, .cr__links a, .ach__link, .write__more{display:inline-flex; align-items:center; padding-block:.35rem; min-height:44px}
+.menu__foot a{display:inline-flex; align-items:center; min-height:44px}

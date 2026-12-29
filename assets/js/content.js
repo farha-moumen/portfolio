@@ -289,7 +289,8 @@ const CONTENT = {
     {
       title:   { ar: "عالم لونا الملون", en: "Luna's Colorful World" },
       category:{ ar: "محتوى أطفال", en: "Children's content" },
-      image:   "",
+      image:   "assets/img/creative/luna.jpg",
+      fit:     "cover",
       summary: { ar: "قناة حواديت أطفال بالعامية المصرية", en: "A children's storytelling channel in Egyptian Arabic" },
       body:    { ar: "حواديت قبل النوم مع لونا وأصحابها، للأطفال من سنتين لست سنين.", en: "Bedtime stories with Luna and her friends, for children aged two to six." },
       link:    "https://www.youtube.com/channel/UCZyawZIAi5JQldMCEZyCtvA"

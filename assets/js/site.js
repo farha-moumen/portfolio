@@ -14,6 +14,13 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   };
   var isAr = LANG === "ar";
+  /* صور content.js مكتوبة بمسار من جذر الموقع؛ صفحة /en/ محتاجة ../ قبلها */
+  var ROOT = /\/en(\/(index\.html)?)?$/.test(location.pathname) ? "../" : "";
+  var imgPath = function (src) {
+    src = String(src == null ? "" : src);
+    if (!src || /^(https?:|data:|\/)/.test(src)) return src;
+    return ROOT + src.replace(/^\.\//, "");
+  };
 
   var ICONS = {
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9a2.5 2.5 0 10-3.5-3.5L4 16.5z"/><path d="M14.5 6.5L17.5 9.5"/></svg>',
@@ -39,12 +46,14 @@
   /* ---------- static text ---------- */
   var T = isAr ? {
     all: "الكل", read: "اقرأ النص كامل", less: "اقفل النص", open: "افتح التفاصيل", visit: "افتح",
+    moreWritings: "شوف المزيد من الكتابات",
     more: "تفاصيل الخدمة", send: "ابعت الرسالة", sending: "بيتبعت…",
     required: "الخانة دي مطلوبة", email: "اكتبي إيميل صح", okMsg: "وصلت الرسالة. هرد عليك في أقرب وقت.",
     errMsg: "الرسالة مابعتتش. جرّبي تاني، أو ابعتيها من بريدك من اللينك اللي تحت.",
     fallback: "لو الفورم ماشتغلش، ابعتيلي على", readArticle: "اقرأ المقال", viewProject: "المشروع على بيهانس"
   } : {
     all: "All", read: "Read the full text", less: "Close", open: "View details", visit: "Open",
+    moreWritings: "Show more writing",
     more: "Service details", send: "Send message", sending: "Sending…",
     required: "This field is required", email: "Enter a valid email", okMsg: "Your message went through. I'll reply soon.",
     errMsg: "The message did not send. Try again, or email me from the link below.",
@@ -134,9 +143,9 @@
   function projectCard(p) {
     var hasImg = !!p.image;
     var media = hasImg
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '" loading="lazy" decoding="async">'
+      ? '<img src="' + esc(imgPath(p.image)) + '" alt="' + esc(pick(p.title)) + '" loading="lazy" decoding="async">'
       : '<span class="card__ph"><strong>' + esc(pick(p.title)) + '</strong><small>' + (isAr ? "صورة المشروع هتتحط هنا" : "Project image goes here") + '</small></span>';
-    return '<article class="card' + (hasImg ? "" : " card--contain") + '" data-reveal data-i="' + p._i + '">' +
+    return '<article class="card' + (hasImg ? "" : " card--contain") + (p.fit === "cover" ? " card--cover" : "") + '" data-reveal data-i="' + p._i + '">' +
       '<div class="card__media" data-open="' + p._i + '" role="button" tabindex="0" aria-label="' + esc(pick(p.title)) + '">' +
         media + '<span class="card__cat">' + esc(pick(p.category)) + '</span>' +
       '</div>' +
@@ -175,7 +184,7 @@
   var modal = $("#modal");
   function openProject(i) {
     var p = projects[i]; if (!p || !modal) return;
-    var img = p.image ? '<div class="modal__media"><img src="' + esc(p.image) + '" alt="' + esc(pick(p.title)) + '" decoding="async"></div>' : "";
+    var img = p.image ? '<div class="modal__media"><img src="' + esc(imgPath(p.image)) + '" alt="' + esc(pick(p.title)) + '" decoding="async"></div>' : "";
     var body = pick(p.body);
     modal.innerHTML = '<div class="modal__box" role="dialog" aria-modal="true" aria-label="' + esc(pick(p.title)) + '">' +
       '<button class="modal__close" aria-label="close">×</button>' + img +
@@ -207,6 +216,7 @@
   /* ---------- writings ---------- */
   var writeGrid = $("#writingsGrid"), writeFilters = $("#wFilters");
   var writings = (C.writings || []).filter(function (w) { return w && (pick(w.title) || pick(w.text)); });
+  var WRITE_STEP = 12, writeShown = WRITE_STEP, writeFilter = "all", writeList = [], wMore = null;
   function writeCard(w, idx) {
     var text = pick(w.text) || pick(w.excerpt) || "";
     var head = pick(w.title) || "";
@@ -215,8 +225,11 @@
       if (rest.trim().length > 0) { text = rest; }
     }
     var hasImg = !!w.image;
-    return '<article class="write' + (hasImg ? " write--hasimg" : "") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
-      (hasImg ? '<div class="write__media"><img src="' + esc(w.image) + '" alt="' + esc(pick(w.title)) + '" loading="lazy" decoding="async"></div>' : "") +
+    var media = hasImg
+      ? '<div class="write__media"><img src="' + esc(imgPath(w.image)) + '" alt="' + esc(pick(w.title)) + '" loading="lazy" decoding="async"></div>'
+      : '<div class="write__media write__media--text" aria-hidden="true"><span class="write__glyph">”</span></div>';
+    return '<article class="write write--hasimg' + (hasImg ? "" : " write--note") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
+      media +
       '<div class="write__body"><div class="write__meta">' +
         (pick(w.kind) ? '<span class="write__kind">' + esc(pick(w.kind)) + '</span>' : "") +
         (pick(w.brand) ? '<span>' + esc(pick(w.brand)) + '</span>' : "") +
@@ -227,13 +240,33 @@
       '<button class="write__more" type="button">' + T.read + ' <span aria-hidden="true">＋</span></button>' +
       '</div></article>';
   }
-  function renderWritings(filter) {
+  function updateWriteMore() {
+    if (!wMore) return;
+    var left = writeList.length - writeShown;
+    if (left <= 0) { wMore.hidden = true; return; }
+    wMore.hidden = false;
+    wMore.textContent = T.moreWritings;
+  }
+  function renderWritings(filter, keepShown) {
     if (!writeGrid) return;
-    var list = writings.map(function (w, i) { return { w: w, i: i }; })
+    writeFilter = filter;
+    if (!keepShown) { writeShown = WRITE_STEP; }
+    writeList = writings.map(function (w, i) { return { w: w, i: i }; })
       .filter(function (o) { return filter === "all" || pick(o.w.kind) === filter; });
-    writeGrid.innerHTML = list.map(function (o) { return writeCard(o.w, o.i); }).join("");
+    writeGrid.innerHTML = writeList.slice(0, writeShown).map(function (o) { return writeCard(o.w, o.i); }).join("");
+    updateWriteMore();
   }
   if (writeGrid) {
+    var wMoreWrap = document.createElement("div");
+    wMoreWrap.className = "write-load";
+    wMoreWrap.innerHTML = '<button class="btn btn--ghost" type="button" hidden></button>';
+    writeGrid.parentNode.insertBefore(wMoreWrap, writeGrid.nextSibling);
+    wMore = wMoreWrap.querySelector("button");
+    wMore.addEventListener("click", function () {
+      writeShown += WRITE_STEP;
+      renderWritings(writeFilter, true);
+      revealAll(writeGrid); watchReveal(writeGrid);
+    });
     renderWritings("all");
     watchReveal(writeGrid);
     var kinds = [];
@@ -291,7 +324,7 @@
       (pick(a.note) ? '<p class="ach__text">' + esc(pick(a.note)) + '</p>' : "") +
       (pick(a.url) ? '<a class="ach__link" href="' + esc(pick(a.url)) + '" target="_blank" rel="noopener">' + T.readArticle + '</a>' : "") +
       (a.images && a.images.length ? '<div class="ach__gallery' + (a.images.length === 1 ? ' ach__gallery--single' : '') + '">' + a.images.map(function (src) {
-        return '<img src="' + esc(src) + '" alt="' + esc(pick(a.title)) + '" loading="lazy" decoding="async">';
+        return '<img src="' + esc(imgPath(src)) + '" alt="' + esc(pick(a.title)) + '" loading="lazy" decoding="async">';
       }).join("") + '</div>' : "") +
     '</article>';
   }
@@ -359,7 +392,7 @@
     var crs = C.creative || [];
     crGrid.innerHTML = crs.map(function (c) {
       return '<article class="cr" data-reveal>' +
-        (c.image ? '<div class="cr__media"><img src="' + esc(c.image) + '" alt="' + esc(pick(c.title)) + '" loading="lazy"></div>' : "") +
+        (c.image ? '<div class="cr__media"><img src="' + esc(imgPath(c.image)) + '" alt="' + esc(pick(c.title)) + '" loading="lazy"></div>' : "") +
         '<div class="cr__body">' +
           (pick(c.kind) ? '<span class="cr__kind">' + esc(pick(c.kind)) + '</span>' : "") +
           '<h3>' + esc(pick(c.title)) + '</h3>' +
