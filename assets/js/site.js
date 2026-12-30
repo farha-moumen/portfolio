@@ -224,12 +224,8 @@
       var rest = text.slice(head.length).replace(/^[\s"“”'«».،:·\-]+/, "");
       if (rest.trim().length > 0) { text = rest; }
     }
-    var hasImg = !!w.image;
-    var media = hasImg
-      ? '<div class="write__media"><img src="' + esc(imgPath(w.image)) + '" alt="' + esc(pick(w.title)) + '" loading="lazy" decoding="async"></div>'
-      : '<div class="write__media write__media--text" aria-hidden="true"><span class="write__glyph">”</span></div>';
-    return '<article class="write write--hasimg' + (hasImg ? "" : " write--note") + (w.fit === "contain" ? " write--contain" : "") + '" data-reveal data-w="' + idx + '">' +
-      media +
+    /* كارت الكتابة نص بس: مفيش أي تصميم أو صورة في قسم كتاباتي */
+    return '<article class="write" data-reveal data-w="' + idx + '">' +
       '<div class="write__body"><div class="write__meta">' +
         (pick(w.kind) ? '<span class="write__kind">' + esc(pick(w.kind)) + '</span>' : "") +
         (pick(w.brand) ? '<span>' + esc(pick(w.brand)) + '</span>' : "") +
