@@ -396,44 +396,6 @@ const CONTENT = {
       url:     "https://www.facebook.com/profile.php?id=61561304904804"
     },
     {
-      title:   { ar: "إعلان برجر", en: "Burger offer ad" },
-      image:   "assets/img/writings/burger.jpg",
-      brand:   { ar: "Family burger", en: "Family burger" },
-      kind:    { ar: "إعلان عرض", en: "Offer ad" },
-      excerpt: { ar: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve", en: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve" },
-      text:    { ar: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve\nORDER NOW", en: "Family burger\nNEW OFFER\nUp to 30% discount for the first 20 orders, free delivery on the occasion of New Year's Eve\nORDER NOW" },
-      url:     "https://www.behance.net/gallery/234924641/Social-media-advertisement"
-    },
-    {
-      title:   { ar: "إعلان كشري", en: "Koshary discount ad" },
-      image:   "assets/img/writings/koshary.jpg",
-      brand:   { ar: "أصل الكشري", en: "أصل الكشري" },
-      kind:    { ar: "إعلان خصم", en: "Discount ad" },
-      excerpt: { ar: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF", en: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF" },
-      text:    { ar: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF", en: "أصل الكشري\nخصومات لفترة محدودة\n30% OFF" },
-      url:     "https://www.behance.net/gallery/234924681/Social-media-advertisement"
-    },
-    {
-      title:   { ar: "إعلان ليمون بالنعناع", en: "Lemon and mint ad" },
-      image:   "assets/img/writings/lemon-mint.jpg",
-      fit:     "contain",   /* contain = التصميم يظهر كامل من غير قص */
-      brand:   { ar: "", en: "" },
-      kind:    { ar: "إعلان عرض", en: "Offer ad" },
-      excerpt: { ar: "LEMON WITH MINT\nRefreshing juice\n25% OFF", en: "LEMON WITH MINT\nRefreshing juice\n25% OFF" },
-      text:    { ar: "LEMON WITH MINT\nRefreshing juice\n25% OFF", en: "LEMON WITH MINT\nRefreshing juice\n25% OFF" },
-      url:     "https://www.behance.net/gallery/234923909/Social-media-design"
-    },
-    {
-      title:   { ar: "إعلان آيس كوفي", en: "Iced coffee ad" },
-      image:   "assets/img/writings/iced-coffee.jpg",
-      fit:     "contain",   /* contain = التصميم يظهر كامل من غير قص */
-      brand:   { ar: "", en: "" },
-      kind:    { ar: "تاجلاين إعلان", en: "Ad tagline" },
-      excerpt: { ar: "ICED COFFEE\nEnjoy your day with coffee", en: "ICED COFFEE\nEnjoy your day with coffee" },
-      text:    { ar: "ICED COFFEE\nEnjoy your day with coffee", en: "ICED COFFEE\nEnjoy your day with coffee" },
-      url:     "https://www.behance.net/gallery/234924069/Coffee-ad"
-    },
-    {
       title:   { ar: "إعلان مهم لكل محبي كتابة المحتوى", en: "إعلان مهم لكل محبي كتابة المحتوى" },
       kind:    { ar: "كوبي إعلان — كورس", en: "Course ad copy" },
       date:    { ar: "٧ يناير ٢٠٢٥", en: "7 Jan 2025" },
