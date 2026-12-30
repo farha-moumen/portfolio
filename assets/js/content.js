@@ -16,8 +16,6 @@ const CONTENT = {
   /* ---------- ٢. الصور (٣ خانات) ---------- */
   /* (أ) صورة الهيرو: ارفعي الصورة في assets/img باسم portrait.jpg واكتبي مسارها هنا */
   photo:       "assets/img/portrait.jpg",
-  /* (ب) صورة قسم «عني»: اختيارية. ارفعيها في assets/img باسم about.jpg واكتبي "assets/img/about.jpg" */
-  aboutPhoto:  "assets/img/about.jpg",
   /* (ج) صور المشاريع: تحت في projects، كل مشروع له خانة image */
 
   /* ---------- ٣. اللينكات ---------- */
@@ -165,11 +163,11 @@ const CONTENT = {
   /* كل خانة نص قصير. أي خانة فاضية بتختفي من الصفحة. */
   about: {
     quote: {
-      ar: "المعاني مطروحة في الطريق… وإنما الشأن في تخير اللفظ وسهولة المخرج وجودة السبك.",
-      en: "Meanings lie scattered in the road… what matters is choosing the word, the ease of its delivery, and the soundness of its casting.",
+      ar: "الأمر دائمًا يبدو مستحيلًا، حتى يُنجَز.",
+      en: "It always seems impossible until it's done.",
       author: {
-        ar: "الجاحظ — الحيوان، الجزء الثالث",
-        en: "Al-Jahiz — Kitab al-Hayawan, vol. 3"
+        ar: "نيلسون مانديلا",
+        en: "Nelson Mandela"
       }
     },
     expertise: {
