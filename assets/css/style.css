@@ -212,6 +212,7 @@ html[lang="ar"] .svc h3{font-weight:700}
 }
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--cream)}
 .chip:hover{border-color:var(--ink)}
+.grid-count{margin:.9rem 0 0; font-size:.8rem; color:var(--muted)}
 
 /* --- work grid ---------------------------------------------------------- */
 .work-grid{display:grid; gap:clamp(1rem,2.4vw,1.8rem); grid-template-columns:1fr}

@@ -158,6 +158,8 @@
     if (!workGrid) return;
     var list = projects.filter(function (p) { return filter === "all" || pick(p.category) === filter; });
     workGrid.innerHTML = list.map(projectCard).join("");
+    var fc = $("#fCount");
+    if (fc) { fc.textContent = list.length + (isAr ? " تصميم" : (list.length === 1 ? " design" : " designs")); }
   }
   if (workGrid) {
     renderWork("all");
@@ -250,6 +252,14 @@
     writeList = writings.map(function (w, i) { return { w: w, i: i }; })
       .filter(function (o) { return filter === "all" || pick(o.w.kind) === filter; });
     writeGrid.innerHTML = writeList.slice(0, writeShown).map(function (o) { return writeCard(o.w, o.i); }).join("");
+    var wc = $("#wCount");
+    if (wc) {
+      var shown = Math.min(writeShown, writeList.length);
+      var total = writeList.length;
+      wc.textContent = (shown < total)
+        ? (shown + (isAr ? " من " : " of ") + total + (isAr ? " نص" : (total === 1 ? " piece" : " pieces")))
+        : (total + (isAr ? " نص" : (total === 1 ? " piece" : " pieces")));
+    }
     updateWriteMore();
   }
   if (writeGrid) {
