@@ -1,4 +1,4 @@
-# موقع فرحة أمين (Farha Amin)
+# موقع فرحة مؤمن شعبان أمين (Farha Moumen Shaban Amin)
 
 موقع شخصي ثابت (HTML + CSS + JavaScript بس)، مستضاف مجانا على GitHub Pages:
 `https://farha-moumen.github.io/portfolio/` — والنسخة الإنجليزية: `/en/`
@@ -29,8 +29,8 @@
 في أول `content.js`:
 
 ```js
-name:     { ar: "فرحة أمين", en: "Farha Amin" },
-nameLatin:{ ar: "Farha Amin", en: "فرحة أمين" },
+name:     { ar: "فرحة مؤمن شعبان أمين", en: "Farha Moumen Shaban Amin" },
+nameLatin:{ ar: "Farha Moumen Shaban Amin", en: "فرحة مؤمن شعبان أمين" },
 role:     { ar: "كاتبة إعلانات ومحتوى، ومدربة", en: "Ad & Content Writer · Trainer" },
 email:    "Farhamoumen311@gmail.com",
 whatsapp: "201005085989",
@@ -120,7 +120,7 @@ whatsapp: "201005085989",
 {
   id: "tiktok",                 // tiktok / facebook / instagram / youtube / behance / blog / globe
   platform: { ar: "تيك توك", en: "TikTok" },
-  name:     { ar: "فرحة أمين", en: "Farha Amin" },
+  name:     { ar: "فرحة مؤمن شعبان أمين", en: "Farha Moumen Shaban Amin" },
   handle:   "farha.amin311",
   line:     { ar: "سطر واحد عن الحساب", en: "one line" },
   url:      "https://www.tiktok.com/@farha.amin311"

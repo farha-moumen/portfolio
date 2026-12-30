@@ -7,8 +7,8 @@
 const CONTENT = {
 
   /* ---------- ١. بياناتك الأساسية ---------- */
-  name:        { ar: "فرحة أمين",              en: "Farha Amin" },
-  nameLatin:   { ar: "Farha Amin",             en: "فرحة أمين" },
+  name:        { ar: "فرحة مؤمن شعبان أمين",    en: "Farha Moumen Shaban Amin" },
+  nameLatin:   { ar: "Farha Moumen Shaban Amin", en: "فرحة مؤمن شعبان أمين" },
   role:        { ar: "كاتبة إعلانات ومحتوى، ومدربة", en: "Ad & Content Writer · Trainer" },
   email:       "Farhamoumen311@gmail.com",
   whatsapp:    "201005085989",   /* ← حطي الرقم هنا بالصيغة الدولية من غير + ومن غير مسافات — لو فاضي الزر مش هيظهر */
@@ -164,21 +164,17 @@ const CONTENT = {
   /* ---------- ٤-ب. «عني»: خمس خانات ---------- */
   /* كل خانة نص قصير. أي خانة فاضية بتختفي من الصفحة. */
   about: {
-    who: {
-      ar: "أنا فرحة. بكتب إعلانات ومحتوى، وبصمم، وبدرب. بدأت بفكرة بسيطة: الكلام لو واضح، الناس تفهمك وتثق فيك. ومن ساعتها ماشية على ده.",
-      en: "I'm Farha. I write ads and content, I design, and I train. I started from a simple idea: when the words are clear, people get you and trust you. I've stuck to that since."
-    },
-    background: {
-      ar: "بشتغل مع براندات وحسابات شخصية، وبعمل برامج تدريب في الكتابة والتصميم. متطوعة في تيم ميكو، ومؤسس «تيم العباقرة»، ومن نماذج المحتوى والشخصيات في سوهاج، وبكتب محتوى قصصي قصير.",
-      en: "I work with brands and personal accounts, and I run training programmes in writing and design. I volunteer with Team Meco, I founded Team El-Abakra, I'm one of Sohag's content and character models, and I write short story-style content."
+    quote: {
+      ar: "المعاني مطروحة في الطريق… وإنما الشأن في تخير اللفظ وسهولة المخرج وجودة السبك.",
+      en: "Meanings lie scattered in the road… what matters is choosing the word, the ease of its delivery, and the soundness of its casting.",
+      author: {
+        ar: "الجاحظ — الحيوان، الجزء الثالث",
+        en: "Al-Jahiz — Kitab al-Hayawan, vol. 3"
+      }
     },
     expertise: {
       ar: ["كتابة المحتوى والإعلانات", "تصميم جرافيك", "محتوى سوشيال ميديا", "محتوى أطفال بالعامية المصرية", "برامج تدريب"],
       en: ["Content and ad writing", "Graphic design", "Social media content", "Children's content in Egyptian Arabic", "Training programmes"]
-    },
-    philosophy: {
-      ar: "«الكلام لو واضح، الناس تفهمك وتثق فيك.» و«مش كل إنجاز لازم يكون شهادة أو رقم.»",
-      en: "\"When the words are clear, people get you and trust you.\" And \"not every achievement has to be a certificate or a number.\""
     },
     difference: {
       ar: "بكتب وبصمم وبدرب: الفكرة والكلام والشكل بيطلعوا من مكان واحد، مش من تلاتة.",

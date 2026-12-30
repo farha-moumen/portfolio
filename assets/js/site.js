@@ -408,9 +408,13 @@
   /* ---------- about + hero copy ---------- */
   var AB = C.about || {};
   function setTxt(sel, val) { var el = $(sel); if (el && val) el.textContent = val; }
-  setTxt("#aboutWho", pick(AB.who));
-  setTxt("#aboutBackground", pick(AB.background));
-  setTxt("#aboutPhilosophy", pick(AB.philosophy));
+  var aboutQuote = $("#aboutQuote");
+  if (aboutQuote) {
+    if (AB.quote && pick(AB.quote)) {
+      setTxt("#aboutQuoteText", "\u201C" + pick(AB.quote) + "\u201D");
+      setTxt("#aboutQuoteAuthor", pick(AB.quote.author));
+    } else { aboutQuote.hidden = true; }
+  }
   setTxt("#aboutDifference", pick(AB.difference));
   var expBox = $("#aboutExpertise");
   if (expBox) {
