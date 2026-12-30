@@ -396,14 +396,6 @@ const CONTENT = {
      url: لينك المشروع أو البوست */
   writings: [
     {
-      title:   { ar: "كابشن هدايا", en: "Gift caption" },
-      brand:   { ar: "تحف يدوية مصنوعة", en: "تحف يدوية مصنوعة" },
-      kind:    { ar: "كابشن ترويجي", en: "Promo caption" },
-      excerpt: { ar: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام", en: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام" },
-      text:    { ar: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام\n\"I love every little thing about you...\"\nReal love needs no words  just a handmade gift\nNow available, at a perfect price\n#شغل_المراسيل #هدايا_حب #سعر_لقطة #HandmadeWithLove #GiftOfLove #AffordableRomance #farha_moumen_shaban #تحف_يدوية_مصنوعة", en: "بعشق تفاصيلك، وضحكتك، ونظرة عيونك...\nالهدايا اللي فيها حب، بتوصل من غير كلام\n\"I love every little thing about you...\"\nReal love needs no words  just a handmade gift\nNow available, at a perfect price\n#شغل_المراسيل #هدايا_حب #سعر_لقطة #HandmadeWithLove #GiftOfLove #AffordableRomance #farha_moumen_shaban #تحف_يدوية_مصنوعة" },
-      url:     "https://www.facebook.com/profile.php?id=61561304904804"
-    },
-    {
       title:   { ar: "فرصة لا تعوض", en: "فرصة لا تعوض" },
       kind:    { ar: "كوبي إعلان — كورس", en: "Course ad copy" },
       date:    { ar: "٧ يناير ٢٠٢٥", en: "7 Jan 2025" },
